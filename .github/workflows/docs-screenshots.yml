@@ -35,7 +35,9 @@ jobs:
         run: npm ci
 
       - name: Install xvfb
-        run: sudo apt-get install -y xvfb libgbm-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgbm-dev
 
       - name: Build renderer (required by Electron)
         run: npm run build

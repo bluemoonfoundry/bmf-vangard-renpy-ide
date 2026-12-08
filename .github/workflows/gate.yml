@@ -71,7 +71,9 @@ jobs:
         run: npm ci
 
       - name: Install xvfb
-        run: sudo apt-get install -y xvfb libgbm-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgbm-dev
 
       - name: Run E2E smoke suite
         # The pretest:e2e hook rebuilds dist/ first, so the suite never runs
