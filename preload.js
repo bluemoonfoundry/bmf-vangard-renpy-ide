@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   openDirectory: () => ipcRenderer.invoke('dialog:openDirectory'),
   createProject: () => ipcRenderer.invoke('dialog:createProject'),
   createProjectFromTemplate: (options) => ipcRenderer.invoke('dialog:createProjectFromTemplate', options),
+  getMissingRecentProjects: () => ipcRenderer.invoke('app:get-missing-recent-projects'),
   checkRenpyProject: (rootPath) => ipcRenderer.invoke('dialog:checkRenpyProject', rootPath),
   cancelProjectLoad: () => ipcRenderer.send('project:cancel-load'),
   onLoadProgress: (callback) => {

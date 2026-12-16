@@ -1,6 +1,7 @@
 import { spawnSync } from 'child_process';
 import console from 'console';
-import { existsSync } from 'fs';
+import { existsSync, mkdtempSync, rmSync } from 'fs';
+import os from 'os';
 import path from 'path';
 import process from 'process';
 import { clearTimeout, setTimeout } from 'timers';
@@ -48,8 +49,19 @@ const appClosed = new WeakMap();
  *  its call log already includes the child's stderr (e.g. "bad option: ..."). */
 export async function launchElectron(electron, options = {}) {
   assertRendererBuilt();
-  const app = await electron.launch({ ...options, env: electronLaunchEnv(options.env) });
+  // A throwaway profile keeps test runs out of the developer's settings and
+  // recent-projects list. Callers may pass their own --user-data-dir.
+  const args = options.args ?? [];
+  const ownProfile = args.some((arg) => arg.startsWith('--user-data-dir'))
+    ? null
+    : mkdtempSync(path.join(os.tmpdir(), 'renide-e2e-profile-'));
+  const app = await electron.launch({
+    ...options,
+    args: ownProfile ? [...args, `--user-data-dir=${ownProfile}`] : args,
+    env: electronLaunchEnv(options.env),
+  });
   const closed = new Promise((resolve) => app.once('close', resolve));
+  if (ownProfile) closed.then(() => rmSync(ownProfile, { recursive: true, force: true, maxRetries: 3 }));
   appClosed.set(app, closed);
   return app;
 }

@@ -61,6 +61,7 @@ export interface MockElectronAPI {
   // File system
   readFile: Mock<(path: string) => Promise<string>>;
   fileExists: Mock<(path: string) => Promise<boolean>>;
+  getMissingRecentProjects: Mock<() => Promise<string[]>>;
   writeFile: Mock<(path: string, content: string, encoding?: string) => Promise<{ success: boolean; error?: string }>>;
   saveFiles: Mock<(files: { path: string; content: string }[]) => Promise<{ success: boolean; error?: string; pendingRecovery?: boolean; files?: string[] }>>;
   recovery: {
@@ -153,6 +154,7 @@ export function createMockElectronAPI(): MockElectronAPI {
     // File system
     readFile: vi.fn().mockResolvedValue(''),
     fileExists: vi.fn().mockResolvedValue(false),
+    getMissingRecentProjects: vi.fn().mockResolvedValue([]),
     writeFile: vi.fn().mockResolvedValue({ success: true }),
     saveFiles: vi.fn().mockResolvedValue({ success: true, pendingRecovery: false, files: [] }),
     recovery: {

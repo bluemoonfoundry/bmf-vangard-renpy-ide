@@ -588,6 +588,8 @@ export function useTabContentRenderer(params: UseTabContentRendererParams): UseT
             key={tab.id}
             className={`flex items-center px-3 py-2 text-sm border-r border-gray-200 dark:border-gray-700 cursor-pointer min-w-[100px] max-w-[200px] flex-none group ${activeId === tab.id ? 'bg-white dark:bg-gray-900 font-semibold' : 'hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400'}`}
             onClick={() => handleSwitchTab(tab.id, paneId)}
+            onMouseDown={(e) => { if (e.button === 1) e.preventDefault(); }}
+            onAuxClick={(e) => { if (e.button === 1) handleCloseTab(tab.id, paneId, e); }}
             draggable
             onDragStart={(e) => handleTabDragStart(e, tab.id, paneId)}
             onDragOver={(e) => handleTabDragOver(e, tab.id)}
