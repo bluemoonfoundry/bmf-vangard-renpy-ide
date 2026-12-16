@@ -7,6 +7,7 @@
  * Integrates with file system context for all operations.
  */
 
+import { MsDescriptionFilled, MsDraft, MsFolderFilled, MsFolderOpenFilled, MsKeyboardArrowDown } from '@/components/icons';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { logger } from '@/lib/logger';
 import { useVirtualList } from '@/hooks/useVirtualList';
@@ -21,29 +22,16 @@ import FileExplorerContextMenu from './FileExplorerContextMenu';
 import type { ClipboardState } from '@/types';
 
 const FolderIcon: React.FC<{ isOpen: boolean }> = ({ isOpen }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-    {isOpen ? (
-      <>
-        <path fillRule="evenodd" d="M2 6a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1H8a3 3 0 00-3 3v1.5a1.5 1.5 0 01-3 0V6z" clipRule="evenodd" />
-        <path d="M6 12a2 2 0 012-2h8a2 2 0 012 2v2a2 2 0 01-2 2H2h2a2 2 0 002-2v-2z" />
-      </>
-    ) : (
-      <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
-    )}
-  </svg>
+  isOpen ? <MsFolderOpenFilled className="h-5 w-5 text-yellow-500 flex-shrink-0" /> : <MsFolderFilled className="h-5 w-5 text-yellow-500 flex-shrink-0" />
 );
 
 const RpyFileIcon: React.FC = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-indigo-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-        <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
-    </svg>
+    <MsDescriptionFilled className="h-5 w-5 text-indigo-400 flex-shrink-0" />
 );
 
 
 const FileIcon: React.FC = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-    <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clipRule="evenodd" />
-  </svg>
+  <MsDraft className="h-5 w-5 text-gray-400 flex-shrink-0" />
 );
 
 
@@ -193,9 +181,7 @@ const FlatTreeRow: React.FC<FlatTreeRowProps> = ({
           className="ml-auto opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-tertiary-hover flex-shrink-0"
           aria-label={isExpanded ? 'Collapse' : 'Expand'}
         >
-          <svg className={`w-3 h-3 transition-transform ${isExpanded ? '' : '-rotate-90'}`} viewBox="0 0 12 12" fill="none">
-            <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+          <MsKeyboardArrowDown className={`w-3 h-3 transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
         </button>
       )}
     </div>

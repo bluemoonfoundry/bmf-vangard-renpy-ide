@@ -5,6 +5,7 @@
  * (hub/branch/menu-heavy/call-heavy) with count badges, click-to-open editor, memoised.
  * Integration: rendered by `RouteCanvas` for each `LabelNode` from `useRenpyAnalysis`.
  */
+import { MsImage, MsLabel, MsOpenInNew } from '@/components/icons';
 import React from 'react';
 import type { LabelNode } from '@/types';
 
@@ -138,7 +139,7 @@ const LabelBlock: React.FC<LabelBlockProps> = React.memo(({
 
         {/* Label row */}
         <div className="flex items-center px-3 space-x-2 flex-shrink-0 border-b border-gray-200 dark:border-gray-700" style={{ height: 40 }}>
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A1 1 0 012 10V5a1 1 0 011-1h5a1 1 0 01.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" /></svg>
+          <MsLabel className="h-4 w-4 text-gray-500 flex-shrink-0" />
           <span className="text-sm font-semibold font-mono text-gray-800 dark:text-gray-200 truncate flex-1">
               {node.label}
           </span>
@@ -165,9 +166,7 @@ const LabelBlock: React.FC<LabelBlockProps> = React.memo(({
                   background: 'repeating-linear-gradient(45deg, #e5e7eb, #e5e7eb 4px, #f3f4f6 4px, #f3f4f6 10px)',
                 }}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                </svg>
+                <MsImage className="h-5 w-5 text-gray-400" />
                 <span className="text-gray-500 font-mono leading-none px-1 text-center" style={{ fontSize: 7 }}>
                   {node.sceneImageName}
                 </span>
@@ -183,10 +182,7 @@ const LabelBlock: React.FC<LabelBlockProps> = React.memo(({
           title="Open in editor"
           aria-label="Open in editor"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
-            <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
-          </svg>
+          <MsOpenInNew className="h-3.5 w-3.5" />
         </button>
     </div>
   );

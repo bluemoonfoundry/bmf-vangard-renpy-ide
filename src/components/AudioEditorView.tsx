@@ -1,3 +1,4 @@
+import { MsCheck, MsPauseFilled, MsPlayArrowFilled } from '@/components/icons';
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { UI_TIMING } from '@/lib/constants';
 import { logger } from '@/lib/logger';
@@ -289,14 +290,9 @@ const AudioEditorView: React.FC<AudioEditorViewProps> = ({ audio, metadata, onSa
             aria-label={isPlaying ? 'Pause' : 'Play'}
           >
             {isPlaying ? (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                <rect x="4" y="3" width="4" height="14" rx="1"/>
-                <rect x="12" y="3" width="4" height="14" rx="1"/>
-              </svg>
+              <MsPauseFilled width="20" height="20" />
             ) : (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M5 3l13 7-13 7V3z"/>
-              </svg>
+              <MsPlayArrowFilled width="20" height="20" />
             )}
           </button>
 
@@ -407,7 +403,7 @@ const AudioEditorView: React.FC<AudioEditorViewProps> = ({ audio, metadata, onSa
                     'bg-indigo-600 hover:bg-indigo-700 text-white'
                   }`}
                 >
-                  {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? '✓ Saved' : saveState === 'error' ? 'Error — try again' : 'Save Metadata'}
+                  {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? <><MsCheck className="inline-block align-text-bottom h-3.5 w-3.5" /> Saved</> : saveState === 'error' ? 'Error — try again' : 'Save Metadata'}
                 </button>
               ) : audio.projectFilePath ? (
                 <div className="text-center text-sm text-green-600 dark:text-green-400 font-bold p-2 border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/30 rounded">

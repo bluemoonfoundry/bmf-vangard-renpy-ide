@@ -5,6 +5,7 @@
  * by category, links to Settings to change mouse gesture configuration.
  * Integration: uses `useModalAccessibility`; opened from `Toolbar` help menu.
  */
+import { MsClose } from '@/components/icons';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { useModalAccessibility } from '@/hooks/useModalAccessibility';
@@ -98,7 +99,7 @@ const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             <header className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
                 <h2 id="shortcuts-modal-title" className="text-xl font-bold text-gray-900 dark:text-gray-100">Keyboard Shortcuts</h2>
                 <button onClick={onClose} className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300" aria-label="Close">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                    <MsClose className="w-6 h-6" />
                 </button>
             </header>
             <main className="p-6 overflow-y-auto max-h-[70vh]">

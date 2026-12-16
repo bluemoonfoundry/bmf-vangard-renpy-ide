@@ -1,3 +1,4 @@
+import { MsContentPaste, MsKeyboardArrowDown } from '@/components/icons';
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import type { SceneSprite } from '@/types';
@@ -116,13 +117,9 @@ const MatrixPresetPopover: React.FC<Props> = ({ onApply }) => {
                 onClick={handleToggle}
                 className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium rounded border border-indigo-300 dark:border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 whitespace-nowrap"
             >
-                <svg className="w-3 h-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                </svg>
+                <MsContentPaste className="w-3 h-3 flex-shrink-0" />
                 <span>Presets</span>
-                <svg className="w-2.5 h-2.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+                <MsKeyboardArrowDown className="w-2.5 h-2.5 flex-shrink-0" />
             </button>
 
             {open && createPortal(

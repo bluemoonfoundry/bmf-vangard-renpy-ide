@@ -6,6 +6,7 @@
  * Integration: Rendered in App.tsx, triggered on first project open
  */
 
+import { MsWavingHand } from '@/components/icons';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useModalAccessibility } from '@/hooks/useModalAccessibility';
 import { UI_TIMING, Z_INDEX, TUTORIAL_DIMENSIONS } from '@/lib/constants';
@@ -268,7 +269,7 @@ const FirstRunTutorial: React.FC<FirstRunTutorialProps> = ({ onComplete, forceSh
           onClick={e => e.stopPropagation()}
         >
           <div className="p-8 flex flex-col items-center text-center">
-            <div className="text-5xl mb-4">👋</div>
+            <MsWavingHand className="h-12 w-12 mb-4 text-indigo-500" />
             <h2 id="tutorial-welcome-title" className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">
               Welcome to Vangard Studio!
             </h2>

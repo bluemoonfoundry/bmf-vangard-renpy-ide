@@ -7,6 +7,7 @@
  * context menu (scene/show) rendered via `ImageContextMenu`; tiles rendered via `ImageThumbnail`.
  */
 
+import { MsAdd, MsDelete, MsImage, MsProgressActivity, MsRefresh } from '@/components/icons';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { ProjectImage, ImageMetadata } from '@/types';
 import ImageContextMenu from './ImageContextMenu';
@@ -201,12 +202,9 @@ const ImageManager: React.FC<ImageManagerProps> = ({ images, metadata, scanDirec
             </span>
             <button onClick={onRefresh} disabled={!isFileSystemApiSupported || isRefreshing} className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-1">
                  {isRefreshing ? (
-                    <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
+                    <MsProgressActivity className="animate-spin h-4 w-4" />
                  ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 110 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.885-.666A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566z" clipRule="evenodd" /></svg>
+                    <MsRefresh className="h-4 w-4" />
                  )}
                  <span>Refresh</span>
             </button>
@@ -231,7 +229,7 @@ const ImageManager: React.FC<ImageManagerProps> = ({ images, metadata, scanDirec
                         className="p-2 rounded-md hover:bg-red-200 dark:hover:bg-red-800/50 text-gray-500 dark:text-gray-400 hover:text-red-700 dark:hover:text-red-300 flex-shrink-0"
                         title={`Remove ${selectedSource} from scan list`}
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
+                        <MsDelete className="h-5 w-5" />
                     </button>
                 )}
             </div>
@@ -253,7 +251,7 @@ const ImageManager: React.FC<ImageManagerProps> = ({ images, metadata, scanDirec
                     title={isFileSystemApiSupported ? "Add external folder to scan for images" : "Open a project folder to enable this feature"}
                     className="flex-1 px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" /></svg>
+                    <MsAdd className="h-5 w-5" />
                     <span>Scan Dir</span>
                 </button>
                 {onCreatePlaceholder && (
@@ -263,7 +261,7 @@ const ImageManager: React.FC<ImageManagerProps> = ({ images, metadata, scanDirec
                         title="Generate a dummy image"
                         className="flex-1 px-3 py-2 rounded bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" /></svg>
+                        <MsImage className="h-5 w-5" />
                         <span>Placeholder</span>
                     </button>
                 )}

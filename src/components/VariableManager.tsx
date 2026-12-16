@@ -6,6 +6,7 @@
  * Integration: rendered as a sidebar panel; variable data comes from `useRenpyAnalysis`;
  * hover highlights propagate to `StoryCanvas` via `onHoverHighlightStart`/`End`.
  */
+import { MsClose, MsEdit, MsInfo, MsKeyboardArrowDown, MsSearch, MsWarning } from '@/components/icons';
 import React, { useState, useMemo } from 'react';
 import type { Variable, RenpyAnalysisResult } from '@/types';
 import { useVirtualList } from '@/hooks/useVirtualList';
@@ -113,7 +114,7 @@ const VariableEditor: React.FC<{
             <h3 className="font-semibold text-lg">{editing ? 'Edit Variable' : 'Add New Variable'}</h3>
             {isRename && (
                 <div className="flex items-start gap-2 p-2.5 rounded-md bg-amber-50 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    <MsWarning className="h-4 w-4 flex-shrink-0 mt-0.5" />
                     <span>Saving will rename <code className="font-mono font-semibold">{editing.name}</code> to <code className="font-mono font-semibold">{name}</code> across all project files.</span>
                 </div>
             )}
@@ -224,9 +225,7 @@ const VariableManager: React.FC<VariableManagerProps> = ({ analysisResult, onAdd
                     onClick={() => setCollapsed(c => !c)}
                     className="flex items-center gap-2 w-full font-semibold text-gray-500 dark:text-gray-400 text-sm mb-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
                 >
-                    <svg className={`w-3 h-3 flex-none transition-transform ${collapsed ? '-rotate-90' : ''}`} viewBox="0 0 12 12" fill="none">
-                        <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
+                    <MsKeyboardArrowDown className={`w-3 h-3 flex-none transition-transform ${collapsed ? '-rotate-90' : ''}`} />
                     <SemanticBadge kind={kind} />
                     <span>{title} ({vars.length})</span>
                 </button>
@@ -276,14 +275,14 @@ const VariableManager: React.FC<VariableManagerProps> = ({ analysisResult, onAdd
                                                         title="Find Usages"
                                                         className="p-1 text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded"
                                                     >
-                                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                                                        <MsSearch className="h-4 w-4" />
                                                     </button>
                                                     <button
                                                         onClick={() => enterEditMode(variable)}
                                                         title="Edit Variable"
                                                         className="p-1 text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded"
                                                     >
-                                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" /></svg>
+                                                        <MsEdit className="h-4 w-4" />
                                                     </button>
                                                 </div>
                                             </div>
@@ -303,9 +302,7 @@ const VariableManager: React.FC<VariableManagerProps> = ({ analysisResult, onAdd
                 <>
                     {shouldShowBanner && (
                         <div className="mx-2 mb-3 flex items-start gap-2 p-2.5 rounded-md bg-blue-50 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 text-blue-800 dark:text-blue-200 text-xs">
-                            <svg className="h-4 w-4 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                            </svg>
+                            <MsInfo className="h-4 w-4 flex-shrink-0 mt-0.5" />
                             <div className="flex-1">
                                 <div className="font-medium mb-1">Implicit Variables Detected</div>
                                 <div>
@@ -326,7 +323,7 @@ const VariableManager: React.FC<VariableManagerProps> = ({ analysisResult, onAdd
                                     className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200"
                                     title="Don't show again"
                                 >
-                                    ×
+                                    <MsClose className="h-4 w-4" />
                                 </button>
                             </div>
                         </div>

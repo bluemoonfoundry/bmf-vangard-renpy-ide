@@ -6,6 +6,7 @@
  * Integration: rendered by `StoryCanvas` for each `Block`; opens Monaco editor via `onOpenEditor`;
  * forwards ref for canvas drag-event handling.
  */
+import { MsAccountTree, MsAltRoute, MsCallSplit, MsChatBubble, MsClose, MsCode, MsLabel, MsList, MsOpenInNew, MsPalette, MsPlayCircleFilled, MsSettings, MsSportsScore, MsWebAsset } from '@/components/icons';
 import React, { useState, useRef, useEffect, useMemo, forwardRef } from 'react';
 import type { Block, RenpyAnalysisResult, LabelLocation, FileSizeThresholds } from '@/types';
 import FileSizeDot from './FileSizeDot';
@@ -38,11 +39,11 @@ interface CodeBlockProps {
   fileSizeThresholds?: FileSizeThresholds;
 }
 
-const LabelIcon: React.FC = () => <div title="Contains Labels"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A1 1 0 012 10V5a1 1 0 011-1h5a1 1 0 01.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" /></svg></div>;
-const DialogueIcon: React.FC = () => <div title="Contains Dialogue/Narration"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6v3.586l-1.707 1.707A1 1 0 003 15h14a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" /></svg></div>;
-const MenuIcon: React.FC = () => <div title="Contains Menus/Choices"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" /></svg></div>;
-const JumpIcon: React.FC = () => <div title="Contains Jumps/Calls"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>;
-const PythonIcon: React.FC = () => <div title="Contains Python code"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M6.28 5.22a.75.75 0 010 1.06L3.56 9l2.72 2.72a.75.75 0 01-1.06 1.06L1.47 9.53a.75.75 0 010-1.06l3.75-3.75a.75.75 0 011.06 0zm7.44 0a.75.75 0 011.06 0l3.75 3.75a.75.75 0 010 1.06L14.78 14l-2.72-2.72a.75.75 0 011.06-1.06L16.44 9l-2.72-2.72a.75.75 0 010-1.06z" clipRule="evenodd" /></svg></div>;
+const LabelIcon: React.FC = () => <div title="Contains Labels"><MsLabel className="h-4 w-4" /></div>;
+const DialogueIcon: React.FC = () => <div title="Contains Dialogue/Narration"><MsChatBubble className="h-4 w-4" /></div>;
+const MenuIcon: React.FC = () => <div title="Contains Menus/Choices"><MsList className="h-4 w-4" /></div>;
+const JumpIcon: React.FC = () => <div title="Contains Jumps/Calls"><MsCallSplit className="h-4 w-4" /></div>;
+const PythonIcon: React.FC = () => <div title="Contains Python code"><MsCode className="h-4 w-4" /></div>;
 
 // Full color palette for blocks
 const BLOCK_COLORS: Record<string, { bg: string, header: string, border: string, dot: string }> = {
@@ -293,11 +294,11 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(({
       <div className={`drag-handle h-8 ${headerClass} rounded-t-md flex items-center px-3 justify-between cursor-grab transition-colors duration-200`}>
         <div className="flex items-center space-x-2 flex-grow min-w-0">
           <div className="flex items-center space-x-1 flex-shrink-0">
-            {isConfigBlock && <div title="Config Block"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-red-500" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.532 1.532 0 012.287-.947c1.372.836 2.942-.734-2.106-2.106a1.532 1.532 0 01-.947-2.287c1.561-.379-1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" /></svg></div>}
-            {isScreenBlock && <div title="Screen Block"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-teal-500" viewBox="0 0 20 20" fill="currentColor"><path d="M3.5 2A1.5 1.5 0 002 3.5v9A1.5 1.5 0 003.5 14h9a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0012.5 2h-9zM4 4.5a.5.5 0 01.5-.5h7a.5.5 0 01.5.5v2a.5.5 0 01-.5.5h-7a.5.5 0 01-.5-.5v-2zM4.5 9a.5.5 0 00-.5.5v2a.5.5 0 00.5.5h7a.5.5 0 00.5-.5v-2a.5.5 0 00-.5-.5h-7z" /></svg></div>}
-            {isRoot && <div title="Root Block (Story Start)"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" /></svg></div>}
-            {isBranching && <div title="Branching Block (Menu/Multiple Jumps)"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-blue-500" viewBox="0 0 20 20" fill="currentColor"><path d="M15 4a1 1 0 00-1.447-.894l-5 2.5a1 1 0 000 1.789l5 2.5A1 1 0 0015 9V4zM5 4a1 1 0 00-1.447-.894l-5 2.5a1 1 0 000 1.789l5 2.5A1 1 0 005 9V4z" opacity=".5"/><path d="M15 11a1 1 0 00-1.447-.894l-5 2.5a1 1 0 000 1.789l5 2.5A1 1 0 0015 16v-5z" /></svg></div>}
-            {isLeaf && <div title="Leaf Block (Story End)"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-red-500" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg></div>}
+            {isConfigBlock && <div title="Config Block"><MsSettings className="h-4 w-4 text-red-500" /></div>}
+            {isScreenBlock && <div title="Screen Block"><MsWebAsset className="h-4 w-4 text-teal-500" /></div>}
+            {isRoot && <div title="Root Block (Story Start)"><MsPlayCircleFilled className="h-4 w-4 text-green-500" /></div>}
+            {isBranching && <div title="Branching Block (Menu/Multiple Jumps)"><MsAltRoute className="h-4 w-4 text-blue-500" /></div>}
+            {isLeaf && <div title="Leaf Block (Story End)"><MsSportsScore className="h-4 w-4 text-red-500" /></div>}
           </div>
           <div className="flex-grow min-w-0 flex items-center space-x-2">
             {isDirty && <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0" title="Unsaved changes"></div>}
@@ -316,7 +317,7 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(({
                    title="Change Color"
                    aria-label="Change block color"
                >
-                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z" clipRule="evenodd" /></svg>
+                   <MsPalette className="h-4 w-4" />
                </button>
                {isColorPickerOpen && (
                    <div 
@@ -339,7 +340,7 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(({
                    </div>
                )}
            </div>
-           <button onClick={() => onOpenEditor(block.id)} className="p-1 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white" title="Open in Tab" aria-label="Open in tab"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3.586L3.293 6.707A1 1 0 013 6V3zm3.146 2.146a.5.5 0 01.708 0l2.5 2.5a.5.5 0 010 .708l-2.5 2.5a.5.5 0 01-.708-.708L7.793 8 6.146 6.354a.5.5 0 010-.708z" clipRule="evenodd" /></svg></button>
+           <button onClick={() => onOpenEditor(block.id)} className="p-1 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white" title="Open in Tab" aria-label="Open in tab"><MsOpenInNew className="h-4 w-4" /></button>
            {onOpenRouteCanvas && (
              <button
                onClick={(e) => { e.stopPropagation(); onOpenRouteCanvas(); }}
@@ -348,12 +349,10 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(({
                title="Open in Flow Canvas"
                aria-label="Open in Flow Canvas"
              >
-               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                 <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
-               </svg>
+               <MsAccountTree className="h-4 w-4" />
              </button>
            )}
-           <button onClick={() => deleteBlock(block.id)} className="p-1 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white" title="Delete Block" aria-label="Delete block"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg></button>
+           <button onClick={() => deleteBlock(block.id)} className="p-1 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white" title="Delete Block" aria-label="Delete block"><MsClose className="h-4 w-4" /></button>
         </div>
       </div>
       <div

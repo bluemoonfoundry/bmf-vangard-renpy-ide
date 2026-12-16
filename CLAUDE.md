@@ -89,6 +89,7 @@ All canvases use native pointer events (`pointerdown`/`pointermove`/`pointerup`)
 - **Sticky notes**: Three arrays (`stickyNotes`, `routeStickyNotes`, `choiceStickyNotes`), one per canvas. Markdown via `marked`. Promotable to `DiagnosticsTask`.
 - **Color swatches**: Use `ColorDropTarget` for drag-and-drop color input.
 - **Clipboard UI**: Use `@/components/CopyButton`.
+- **Icons**: Material Symbols Rounded, imported from `@/components/icons` (add new ones there; no hand-written icon SVGs). `Filled` variants mark active states; status colors use `text-icon-{error,warning,success,info}`.
 - **Data models**: `src/types.ts` is the single source of truth.
 
 ## Testing

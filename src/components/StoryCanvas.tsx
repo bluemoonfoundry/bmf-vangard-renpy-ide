@@ -6,6 +6,7 @@
  * Handles keyboard shortcuts (N=new, G=group, Delete=remove, etc.) and canvas interactions.
  */
 
+import { MsAltRoute, MsDescription, MsKeyboardArrowDown } from '@/components/icons';
 import React, { useState, useRef, useCallback, useMemo, useEffect, forwardRef } from 'react';
 import CodeBlock from './CodeBlock';
 import GroupContainer from './GroupContainer';
@@ -1165,8 +1166,8 @@ const StoryCanvas: React.FC<StoryCanvasProps> = ({
         {blocks.length === 0 && (
         <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
           <div className="bg-secondary border border-primary rounded-xl shadow-xl p-8 max-w-sm text-center pointer-events-auto">
-            <div className="text-4xl mb-3">📄</div>
-            <h3 className="text-lg font-bold text-primary mb-1">✨ Your story begins here</h3>
+            <MsDescription className="h-10 w-10 mb-3 mx-auto text-indigo-500" />
+            <h3 className="text-lg font-bold text-primary mb-1">Your story begins here</h3>
             <p className="text-sm text-secondary mb-4">Press N or click 'New Scene' to create your opening.</p>
             <div className="text-xs text-secondary space-y-1 text-left bg-primary/5 rounded-lg p-3 mb-2">
               <div><kbd className="font-mono bg-primary/10 px-1 rounded">N</kbd> — New scene</div>
@@ -1275,9 +1276,7 @@ const StoryCanvas: React.FC<StoryCanvasProps> = ({
           className="w-full flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
         >
           <span>Legend</span>
-          <svg xmlns="http://www.w3.org/2000/svg" className={`h-3.5 w-3.5 text-gray-400 ml-auto transition-transform ${showLegend ? '' : '-rotate-90'}`} viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
+          <MsKeyboardArrowDown className={`h-3.5 w-3.5 text-gray-400 ml-auto transition-transform ${showLegend ? '' : '-rotate-90'}`} />
         </button>
         {showLegend && (
           <div className="px-3 pb-3 pt-1 space-y-2 text-xs text-gray-600 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700">
@@ -1307,9 +1306,7 @@ const StoryCanvas: React.FC<StoryCanvasProps> = ({
               Story end
             </div>
             <div className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 shrink-0 text-blue-500" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M15 4a1 1 0 00-1.447-.894l-5 2.5a1 1 0 000 1.789l5 2.5A1 1 0 0015 9V4zM5 4a1 1 0 00-1.447-.894l-5 2.5a1 1 0 000 1.789l5 2.5A1 1 0 005 9V4z" opacity=".5"/><path d="M15 11a1 1 0 00-1.447-.894l-5 2.5a1 1 0 000 1.789l5 2.5A1 1 0 0015 16v-5z" />
-              </svg>
+              <MsAltRoute className="h-4 w-4 shrink-0 text-blue-500" />
               Branching
             </div>
             <div className="font-semibold text-gray-500 dark:text-gray-500 uppercase tracking-wide text-[10px] pt-1">Block Types</div>

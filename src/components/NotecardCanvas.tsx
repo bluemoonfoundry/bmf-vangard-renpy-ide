@@ -13,6 +13,7 @@
  * pane's own pointer handlers.
  */
 
+import { MsClose, MsKeyboardArrowLeft, MsKeyboardArrowRight, MsWarningFilled } from '@/components/icons';
 import React, { useRef, useState, useCallback, useEffect, useMemo } from 'react';
 import Notecard from '@/components/Notecard';
 import Minimap, { type MinimapItem } from '@/components/Minimap';
@@ -166,7 +167,7 @@ const KanbanCard: React.FC<{
               className="text-amber-500 dark:text-amber-400"
               title={warnings.join('\n')}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l6.28 11.18c.75 1.335-.213 2.987-1.742 2.987H3.72c-1.53 0-2.493-1.652-1.743-2.987l6.28-11.18zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-7a1 1 0 00-1 1v2a1 1 0 002 0V8a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
+              <MsWarningFilled className="h-3 w-3" />
             </span>
           )}
           <button
@@ -176,7 +177,7 @@ const KanbanCard: React.FC<{
             title="Delete Notecard"
             aria-label="Delete notecard"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+            <MsClose className="h-3 w-3" />
           </button>
         </div>
       </div>
@@ -678,7 +679,7 @@ const NotecardCanvas: React.FC<NotecardCanvasProps> = ({
                 aria-label="Collapse Timeline"
                 className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clipRule="evenodd" /></svg>
+                <MsKeyboardArrowLeft className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -754,7 +755,7 @@ const NotecardCanvas: React.FC<NotecardCanvasProps> = ({
             aria-label="Expand Timeline"
             className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+            <MsKeyboardArrowRight className="h-4 w-4" />
           </button>
         </div>
       )}
@@ -783,7 +784,7 @@ const NotecardCanvas: React.FC<NotecardCanvasProps> = ({
               aria-label="Collapse Unsorted"
               className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clipRule="evenodd" /></svg>
+              <MsKeyboardArrowLeft className="h-4 w-4" />
             </button>
           </div>
           <div
@@ -890,7 +891,7 @@ const NotecardCanvas: React.FC<NotecardCanvasProps> = ({
             aria-label="Expand Unsorted"
             className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+            <MsKeyboardArrowRight className="h-4 w-4" />
           </button>
         </div>
       )}

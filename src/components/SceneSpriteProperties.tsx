@@ -1,3 +1,4 @@
+import { MsClose, MsInfo, MsSwapHoriz } from '@/components/icons';
 import React, { useState } from 'react';
 import type { SceneSprite } from '@/types';
 import MatrixPresetPopover from './MatrixPresetPopover';
@@ -189,14 +190,14 @@ const SceneSpriteProperties: React.FC<Props> = ({ activeSprite, selectedSpriteId
                         className={`p-1.5 rounded ${activeSprite.flipH ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300'}`}
                         title="Flip Horizontal"
                     >
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+                        <MsSwapHoriz className="w-4 h-4" />
                     </button>
                     <button
                         onClick={() => u({ flipV: !activeSprite.flipV })}
                         className={`p-1.5 rounded ${activeSprite.flipV ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300'}`}
                         title="Flip Vertical"
                     >
-                        <svg className="w-4 h-4 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+                        <MsSwapHoriz className="w-4 h-4 transform rotate-90" />
                     </button>
                 </div>
             </ControlGroup>
@@ -353,9 +354,7 @@ const SceneSpriteProperties: React.FC<Props> = ({ activeSprite, selectedSpriteId
                     {/* No-preview badge for shaders with no CSS approximation */}
                     {(activeShader === 'renpy.dissolve' || activeShader === 'renpy.imagedissolve' || activeShader === 'renpy.mask') && (
                         <div className="flex items-center space-x-1.5 px-2 py-1 rounded bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700">
-                            <svg className="w-3 h-3 text-amber-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z" />
-                            </svg>
+                            <MsInfo className="w-3 h-3 text-icon-info flex-shrink-0" />
                             <span className="text-[9px] text-amber-600 dark:text-amber-400">No IDE preview — effect appears in Ren'Py</span>
                         </div>
                     )}
@@ -363,9 +362,7 @@ const SceneSpriteProperties: React.FC<Props> = ({ activeSprite, selectedSpriteId
                     {/* Unofficial shader note */}
                     {activeShader === 'renpy.pixelize' && (
                         <div className="flex items-center space-x-1.5 px-2 py-1 rounded bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700">
-                            <svg className="w-3 h-3 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z" />
-                            </svg>
+                            <MsInfo className="w-3 h-3 text-icon-info flex-shrink-0" />
                             <span className="text-[9px] text-blue-500 dark:text-blue-400">Community shader — not in official Ren'Py docs</span>
                         </div>
                     )}
@@ -416,7 +413,7 @@ const SceneSpriteProperties: React.FC<Props> = ({ activeSprite, selectedSpriteId
                                         onClick={() => removeCustomUniform(i)}
                                         className="text-red-400 hover:text-red-600 text-xs px-1"
                                         title="Remove uniform"
-                                    >✕</button>
+                                    ><MsClose className="inline-block align-text-bottom h-3 w-3" /></button>
                                 </div>
                             ))}
                             <button

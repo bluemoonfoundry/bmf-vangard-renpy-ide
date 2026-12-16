@@ -73,7 +73,7 @@ describe('StatsView', () => {
   it('shows green checkmark when there are no errors', () => {
     renderStats({ diagnosticsErrorCount: 0 });
     expect(screen.getByText('No Errors')).toBeInTheDocument();
-    expect(screen.getByText('✓')).toBeInTheDocument();
+    expect(screen.getByTestId('no-errors-check')).toBeInTheDocument();
   });
 
   it('shows error count in red when diagnosticsErrorCount is positive', () => {

@@ -7,6 +7,7 @@
  * directly from the block content to render a live preview.
  */
 
+import { MsViewQuilt } from '@/components/icons';
 import React, { useMemo } from 'react';
 import type { RenpyScreen, Block, ProjectImage, ScreenWidget, ScreenLayoutComposition } from '@/types';
 import ScreenPreview from '@/components/ScreenPreview';
@@ -162,10 +163,7 @@ export default function ScreenPreviewTab({
 function Placeholder({ message }: { message: string }) {
   return (
     <div className="flex flex-col items-center justify-center h-full gap-3 text-gray-500 select-none p-8">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="opacity-40">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M3 9h18M9 21V9" />
-      </svg>
+      <MsViewQuilt width="40" height="40" className="opacity-40" />
       <p className="text-sm text-center max-w-xs text-gray-500">{message}</p>
     </div>
   );

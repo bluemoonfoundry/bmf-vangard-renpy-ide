@@ -5,6 +5,7 @@
  * displays a user-friendly recovery UI with a reload button instead of a blank screen.
  * Integration: wraps the root `<App>` in `main.tsx`; logs errors to the console.
  */
+import { MsWarning } from '@/components/icons';
 import React from 'react';
 import { logger } from '@/lib/logger';
 
@@ -48,9 +49,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
       <div className="fixed inset-0 flex items-center justify-center bg-gray-900 text-white p-8">
         <div className="max-w-lg w-full text-center space-y-6">
           <div className="text-red-400">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-            </svg>
+            <MsWarning className="h-16 w-16 mx-auto" />
           </div>
           <div>
             <h1 className="text-2xl font-bold mb-2">Something went wrong</h1>

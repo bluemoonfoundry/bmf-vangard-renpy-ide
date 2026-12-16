@@ -1,3 +1,4 @@
+import { MsAdd } from '@/components/icons';
 import React, { useState, useCallback } from 'react';
 import { expandHex } from '@/lib/colorPalettes';
 
@@ -67,9 +68,7 @@ const ColorDropTarget: React.FC<ColorDropTargetProps> = ({
                     className="absolute inset-0 rounded border-2 border-dashed border-blue-400 pointer-events-none flex items-center justify-center"
                     style={{ background: 'rgba(96,165,250,0.25)' }}
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 3a1 1 0 011 1v7h7a1 1 0 110 2h-7v7a1 1 0 11-2 0v-7H4a1 1 0 110-2h7V4a1 1 0 011-1z"/>
-                    </svg>
+                    <MsAdd className="h-4 w-4 text-white drop-shadow" />
                 </div>
             )}
         </div>

@@ -6,6 +6,7 @@
  * Integration: receives `DiagnosticsResult` from `useDiagnostics`; navigates blocks via
  * `onOpenBlock`/`onHighlightBlock`; persists tasks and ignored rules back to `ProjectSettings`.
  */
+import { MsAssignment, MsCheckCircle, MsCheckCircleFilled, MsClose, MsDelete, MsErrorFilled, MsInfoFilled, MsKeyboardArrowRight, MsOpenInNew, MsRemove, MsSearch, MsStickyNote2, MsTaskAlt, MsWarningFilled } from '@/components/icons';
 import React, { useState, useMemo } from 'react';
 import type {
   Block,
@@ -46,22 +47,16 @@ type SeverityFilter = 'all' | DiagnosticSeverity;
 function SeverityIcon({ severity }: { severity: DiagnosticSeverity }) {
   if (severity === 'error') {
     return (
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-red-500 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-label="Error">
-        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-      </svg>
+      <MsErrorFilled className="h-4 w-4 text-icon-error flex-none" aria-label="Error" />
     );
   }
   if (severity === 'warning') {
     return (
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-yellow-500 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-label="Warning">
-        <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-      </svg>
+      <MsWarningFilled className="h-4 w-4 text-icon-warning flex-none" aria-label="Warning" />
     );
   }
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-blue-400 flex-none" viewBox="0 0 20 20" fill="currentColor" aria-label="Info">
-      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-    </svg>
+    <MsInfoFilled className="h-4 w-4 text-icon-info flex-none" aria-label="Info" />
   );
 }
 
@@ -149,10 +144,7 @@ function IssueRow({ issue, blocks, onIgnoreIssue, onOpenBlock }: {
           aria-label={`Open ${locationText}`}
           onClick={() => onOpenBlock(issue.blockId!, issue.line ?? 1)}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 3h7m0 0v7m0-7L10 14" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 7v12a2 2 0 002 2h12" />
-          </svg>
+          <MsOpenInNew className="h-4 w-4" />
         </button>
       )}
       <button
@@ -162,9 +154,7 @@ function IssueRow({ issue, blocks, onIgnoreIssue, onOpenBlock }: {
         aria-label="Ignore issue"
         onClick={() => onIgnoreIssue(issue)}
       >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        <MsClose className="h-4 w-4" />
       </button>
     </div>
   );
@@ -355,9 +345,7 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
 
         {/* Search */}
         <div className="flex-1 relative">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+          <MsSearch className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
             placeholder="Filter…"
@@ -409,9 +397,7 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                       aria-label="Unignore issue"
                       onClick={() => removeIgnoredRule(rule)}
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 12h16" />
-                      </svg>
+                      <MsRemove className="h-4 w-4" />
                     </button>
                   </div>
                 ))}
@@ -447,9 +433,7 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
           <div className="flex-1 overflow-y-auto">
             {groupedIssues.size === 0 && (
               <div className="flex flex-col items-center justify-center h-full gap-2 text-gray-400 dark:text-gray-500 p-8 text-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <MsKeyboardArrowRight className="h-10 w-10 opacity-40" />
                 <p className="text-sm font-medium">No issues found</p>
                 <p className="text-xs">Your project looks clean!</p>
               </div>
@@ -467,9 +451,7 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                     className="w-full flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-750 text-left"
                     onClick={() => toggleFile(fileKey)}
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" className={`h-3 w-3 text-gray-400 transition-transform ${isCollapsed ? '' : 'rotate-90'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
+                    <MsTaskAlt className={`h-3 w-3 text-gray-400 transition-transform ${isCollapsed ? '' : 'rotate-90'}`} />
                     <span className="text-xs font-semibold text-gray-700 dark:text-gray-200 truncate flex-1">{fileName}</span>
                     <span className="flex items-center gap-1 flex-none">
                       {errorCount > 0 && <span className="text-[10px] font-bold text-red-500">{errorCount}E</span>}
@@ -522,9 +504,7 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
           <div className="flex-1 overflow-y-auto">
             {filteredTasks.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full gap-2 text-gray-400 dark:text-gray-500 p-8 text-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                </svg>
+                <MsAssignment className="h-10 w-10 opacity-40" />
                 <p className="text-sm font-medium">No tasks yet</p>
                 <p className="text-xs">Add tasks above, or they'll appear from canvas sticky notes.</p>
               </div>
@@ -547,21 +527,15 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                       aria-label={task.status === 'completed' ? 'Mark open' : 'Mark complete'}
                     >
                       {task.status === 'completed' ? (
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-green-500" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
+                        <MsCheckCircleFilled className="h-4 w-4 text-icon-success" />
                       ) : (
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
+                        <MsCheckCircle className="h-4 w-4" />
                       )}
                     </button>
                   ) : (
                     /* Sticky note indicator */
                     <div className="mt-0.5 flex-none">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-label="Canvas sticky note">
-                        <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" />
-                      </svg>
+                      <MsStickyNote2 className="h-4 w-4 text-yellow-400" aria-label="Canvas sticky note" />
                     </div>
                   )}
 
@@ -600,9 +574,7 @@ const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                       className="mt-0.5 flex-none text-gray-300 hover:text-red-400 dark:text-gray-600 dark:hover:text-red-400"
                       aria-label="Delete task"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
+                      <MsDelete className="h-4 w-4" />
                     </button>
                   )}
                 </div>

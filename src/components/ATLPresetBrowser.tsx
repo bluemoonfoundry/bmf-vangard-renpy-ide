@@ -8,6 +8,7 @@
  * Modeled on `SnippetGridView`'s search/filter/card patterns but not a wrapper around it,
  * since presets need a parameter editor the generic snippet card has no concept of.
  */
+import { MsClose, MsSearch, MsStar, MsStarFilled } from '@/components/icons';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import type { ATLPreset, ATLPresetParameter } from '@/types';
@@ -80,9 +81,7 @@ const ATLPresetBrowser: React.FC<ATLPresetBrowserProps> = ({ onInsertAtCursor })
           onChange={(e) => setSearchQuery(e.target.value)}
           className="w-full px-3 py-2 pl-9 rounded-md border border-primary bg-secondary text-primary placeholder-secondary focus:outline-none focus:ring-2 focus:ring-accent"
         />
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+        <MsSearch className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
       </div>
 
       {/* Tag Filter Chips */}
@@ -96,9 +95,7 @@ const ATLPresetBrowser: React.FC<ATLPresetBrowserProps> = ({ onInsertAtCursor })
               : 'bg-tertiary text-secondary hover:bg-primary hover:text-primary border border-primary'
           }`}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" className="h-3 w-3" fill="currentColor">
-            <path d="M10 2.5l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 14.6l-4.7 2.35.9-5.23-3.8-3.7 5.25-.76z" />
-          </svg>
+          <MsStarFilled className="h-3 w-3" />
           Favorites
         </button>
         {allTags.map(tag => {
@@ -160,9 +157,7 @@ const ATLPresetBrowser: React.FC<ATLPresetBrowserProps> = ({ onInsertAtCursor })
                     aria-label={stat.favorite ? `Unfavorite ${preset.title}` : `Favorite ${preset.title}`}
                     className={`p-0.5 rounded transition-colors flex-shrink-0 ${stat.favorite ? 'text-amber-500' : 'text-secondary hover:text-amber-500'}`}
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill={stat.favorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={1.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M10 2.5l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 14.6l-4.7 2.35.9-5.23-3.8-3.7 5.25-.76z" />
-                    </svg>
+                    <MsStar className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <p className="text-xs text-secondary mb-2">{preset.description}</p>
@@ -246,9 +241,7 @@ const ATLPresetParameterModal: React.FC<ATLPresetParameterModalProps> = ({ prese
             <p className="text-xs text-secondary mt-0.5">{preset.description}</p>
           </div>
           <button ref={closeButtonRef} onClick={onClose} aria-label="Close" className="text-secondary hover:text-primary p-1">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <MsClose className="h-5 w-5" />
           </button>
         </header>
 

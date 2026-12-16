@@ -4,6 +4,7 @@
  * detected languages. Three sections: language overview cards, file breakdown
  * table, and a virtual string-level view.
  */
+import { MsClose, MsLanguage, MsProgressActivity, MsSearch } from '@/components/icons';
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { TranslationAnalysisResult, LanguageCoverage, TranslationFileBreakdown, Block, TranslatableString } from '@/types';
@@ -139,7 +140,7 @@ const TranslationDashboard: React.FC<TranslationDashboardProps> = ({ translation
     >
       {isGenerating ? (
         <>
-          <svg className="animate-spin h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
+          <MsProgressActivity className="animate-spin h-3.5 w-3.5" />
           Generating...
         </>
       ) : 'Generate Translations'}
@@ -180,7 +181,7 @@ const TranslationDashboard: React.FC<TranslationDashboardProps> = ({ translation
                 className="text-secondary hover:text-primary text-lg leading-none"
                 aria-label="Close dialog"
               >
-                ×
+                <MsClose className="h-5 w-5" />
               </button>
             </div>
 
@@ -338,9 +339,7 @@ const TranslationDashboard: React.FC<TranslationDashboardProps> = ({ translation
     return (
       <>
         <div className="flex flex-col items-center justify-center h-full text-secondary gap-4 px-8">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-          </svg>
+          <MsLanguage className="h-16 w-16 opacity-40" />
           <h3 className="text-lg font-semibold text-primary">No Translations Detected</h3>
           <p className="text-sm text-center max-w-md">
             Ren'Py stores translations under <code className="px-1 py-0.5 bg-secondary rounded text-xs">game/tl/&lt;language&gt;/</code> directories.
@@ -418,9 +417,7 @@ const TranslationDashboard: React.FC<TranslationDashboardProps> = ({ translation
 
             {/* Text search */}
             <div className="relative flex-1 min-w-[140px]">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+              <MsSearch className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-secondary" />
               <input
                 type="text"
                 placeholder="Filter files or strings..."

@@ -5,6 +5,7 @@
  * updating in real-time as the cursor moves through the file.
  */
 
+import { MsKeyboardArrowUp } from '@/components/icons';
 import React from 'react';
 
 // --- Types ---
@@ -195,14 +196,7 @@ const DialoguePreview: React.FC<DialoguePreviewProps> = ({ data, isExpanded, onT
         <span className="font-medium tracking-wide uppercase" style={{ fontSize: '10px', letterSpacing: '0.08em' }}>
           {label}
         </span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className={`h-3.5 w-3.5 transition-transform ${isExpanded ? '' : 'rotate-180'}`}
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path fillRule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clipRule="evenodd" />
-        </svg>
+        <MsKeyboardArrowUp className={`h-3.5 w-3.5 transition-transform ${isExpanded ? '' : 'rotate-180'}`} />
       </button>
 
       {isExpanded && (

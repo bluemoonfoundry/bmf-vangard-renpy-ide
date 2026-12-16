@@ -6,6 +6,7 @@
  * Integration: opened as a tab in ; reads images from  props; generates
  * code via ; updates composition state via .
  */
+import { MsDelete, MsDownload, MsDragHandle, MsImage, MsLockFilled, MsLockOpen, MsProgressActivity, MsSchedule, MsVisibility, MsVisibilityOff, MsWallpaper } from '@/components/icons';
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { logger } from '@/lib/logger';
 import type { ProjectImage, ImageMetadata, SceneComposition, SceneSprite, SpriteAnimation, SpriteTimeline, AnimatableProperty } from '@/types';
@@ -939,14 +940,9 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                         title="Export current composition as an image"
                     >
                         {isExporting ? (
-                            <svg className="animate-spin h-4 w-4 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
+                            <MsProgressActivity className="animate-spin h-4 w-4 text-indigo-500" />
                         ) : (
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
+                            <MsDownload className="h-4 w-4" />
                         )}
                         <span>{isExporting ? 'Exporting...' : 'Export Image'}</span>
                     </button>
@@ -955,9 +951,7 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                         className={`flex items-center space-x-2 px-3 py-1 rounded text-xs font-bold transition-colors ${showTimeline ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                         title="Toggle the animation timeline for the selected sprite"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
+                        <MsSchedule className="h-4 w-4" />
                         <span>Timeline</span>
                     </button>
                     <div className="h-6 w-px bg-gray-300 dark:bg-gray-600"></div>
@@ -1041,9 +1035,7 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                     
                     {!scene.background && (
                         <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400 font-bold pointer-events-none space-y-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
+                            <MsImage className="h-12 w-12 opacity-50" />
                             <span>Drop Background Image Here</span>
                         </div>
                     )}
@@ -1173,15 +1165,9 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                                             title={isHidden ? "Show Layer" : "Hide Layer"}
                                         >
                                             {isHidden ? (
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                                    <path fillRule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clipRule="evenodd" />
-                                                    <path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.064 7 9.542 7 .847 0 1.669-.105 2.454-.303z" />
-                                                </svg>
+                                                <MsVisibilityOff className="h-4 w-4" />
                                             ) : (
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
-                                                    <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
-                                                </svg>
+                                                <MsVisibility className="h-4 w-4" />
                                             )}
                                         </button>
                                         <button
@@ -1190,17 +1176,13 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                                             title={sprite.locked ? "Unlock Layer" : "Lock Layer"}
                                         >
                                             {sprite.locked ? (
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                                    <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-                                                </svg>
+                                                <MsLockFilled className="h-4 w-4" />
                                             ) : (
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
-                                                </svg>
+                                                <MsLockOpen className="h-4 w-4" />
                                             )}
                                         </button>
                                         <div className="text-gray-400 mr-2 cursor-grab active:cursor-grabbing hover:text-gray-600 dark:hover:text-gray-300">
-                                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+                                            <MsDragHandle className="w-3 h-3" />
                                         </div>
                                         <div className={`w-8 h-8 rounded bg-gray-200 dark:bg-gray-600 overflow-hidden flex-shrink-0 mr-2 border border-gray-300 dark:border-gray-500 ${isHidden ? 'opacity-50' : ''}`}>
                                             <img src={sprite.image.dataUrl} className="w-full h-full object-cover" />
@@ -1216,18 +1198,14 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                                                 className="p-1 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400"
                                                 title="Set as Background"
                                             >
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                </svg>
+                                                <MsWallpaper className="h-3.5 w-3.5" />
                                             </button>
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); removeSprite(sprite.id); }}
                                                 className="p-1 text-gray-400 hover:text-red-500 dark:hover:text-red-400"
                                                 title="Delete Layer"
                                             >
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                </svg>
+                                                <MsDelete className="h-3.5 w-3.5" />
                                             </button>
                                         </div>
                                     </div>
@@ -1252,15 +1230,9 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                                     title={scene.background.visible === false ? "Show Layer" : "Hide Layer"}
                                 >
                                     {scene.background.visible === false ? (
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                            <path fillRule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clipRule="evenodd" />
-                                            <path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.064 7 9.542 7 .847 0 1.669-.105 2.454-.303z" />
-                                        </svg>
+                                        <MsVisibilityOff className="h-4 w-4" />
                                     ) : (
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
-                                            <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
-                                        </svg>
+                                        <MsVisibility className="h-4 w-4" />
                                     )}
                                 </button>
                                 <button
@@ -1269,13 +1241,9 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                                     title={scene.background.locked ? "Unlock Layer" : "Lock Layer"}
                                 >
                                     {scene.background.locked ? (
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                            <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-                                        </svg>
+                                        <MsLockFilled className="h-4 w-4" />
                                     ) : (
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
-                                        </svg>
+                                        <MsLockOpen className="h-4 w-4" />
                                     )}
                                 </button>
                                 <div className="w-3 h-3 mr-2"></div>
@@ -1293,9 +1261,7 @@ const SceneComposer: React.FC<SceneComposerProps> = ({ images, metadata, scene, 
                                     className="p-1 text-gray-400 hover:text-red-500 dark:hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 ml-1"
                                     title="Clear Background"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                    </svg>
+                                    <MsDelete className="h-3.5 w-3.5" />
                                 </button>
                             </div>
                         ) : (

@@ -8,6 +8,7 @@
 /// <reference types="vitest" />
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import svgr from 'vite-plugin-svgr'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
 
@@ -31,7 +32,11 @@ export default defineConfig(({ mode }) => {
   
   return {
     // React plugin for JSX transformation
-    plugins: [react()],
+    plugins: [
+      react(),
+      // `*.svg?react` imports become components sized to 1em that follow the text colour.
+      svgr({ svgrOptions: { icon: true, svgProps: { fill: 'currentColor', 'aria-hidden': 'true' } } }),
+    ],
     // Use relative paths for assets (supports Electron/standalone builds)
     base: './',
     // Path alias resolution for imports

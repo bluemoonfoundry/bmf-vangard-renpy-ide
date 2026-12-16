@@ -8,6 +8,7 @@
  * copy buttons, "/" keyboard shortcut to focus search, and exporting a full
  * category or a hand-picked selection as a shareable pack file.
  */
+import { MsSearch, MsSentimentDissatisfied, MsStar, MsStarFilled } from '@/components/icons';
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import type { Snippet, SnippetCategory } from '@/types';
 import CopyButton from './CopyButton';
@@ -208,15 +209,7 @@ const SnippetGridView: React.FC<SnippetGridViewProps> = ({ categories }) => {
           title="Press / to search, Esc to clear"
           className="w-full px-3 py-2 pl-9 rounded-md border border-primary bg-secondary text-primary placeholder-secondary focus:outline-none focus:ring-2 focus:ring-accent"
         />
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+        <MsSearch className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
       </div>
 
       {/* Category Filter Chips + Sort */}
@@ -309,15 +302,7 @@ const SnippetGridView: React.FC<SnippetGridViewProps> = ({ categories }) => {
       {/* Snippet Grid */}
       {sortedSnippets.length === 0 ? (
         <div className="text-center py-12 text-secondary">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-12 w-12 mx-auto mb-3 opacity-50"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <MsSentimentDissatisfied className="h-12 w-12 mx-auto mb-3 opacity-50" />
           <p className="text-sm">No snippets found</p>
           <p className="text-xs mt-1">Try adjusting your search or filters</p>
         </div>
@@ -359,9 +344,7 @@ const SnippetGridView: React.FC<SnippetGridViewProps> = ({ categories }) => {
                       title={stat.favorite ? 'Remove from favorites' : 'Add to favorites'}
                       className={`p-0.5 rounded transition-colors ${stat.favorite ? 'text-amber-500' : 'text-secondary hover:text-amber-500'}`}
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill={stat.favorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={1.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 2.5l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 14.6l-4.7 2.35.9-5.23-3.8-3.7 5.25-.76z" />
-                      </svg>
+                      {stat.favorite ? <MsStarFilled className="h-3.5 w-3.5" /> : <MsStar className="h-3.5 w-3.5" />}
                     </button>
                     <CopyButton text={snippet.code} label="" size="xs" onCopy={() => recordCopy(snippetId)} />
                   </div>

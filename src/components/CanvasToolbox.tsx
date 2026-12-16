@@ -6,6 +6,7 @@
  * Integration: used in `StoryCanvas`, `RouteCanvas`, and `ChoiceCanvas` to host
  * `CanvasLayoutControls`, `ViewRoutesPanel`, and `MenuInspectorPanel`.
  */
+import { MsKeyboardArrowDown } from '@/components/icons';
 import React, { useState } from 'react';
 
 interface CanvasToolboxProps {
@@ -47,18 +48,7 @@ const CanvasToolbox: React.FC<CanvasToolboxProps> = ({
         <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
           {label}
         </span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className={`h-3.5 w-3.5 text-gray-400 transition-transform ${isCollapsed ? '-rotate-90' : ''}`}
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fillRule="evenodd"
-            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-            clipRule="evenodd"
-          />
-        </svg>
+        <MsKeyboardArrowDown className={`h-3.5 w-3.5 text-gray-400 transition-transform ${isCollapsed ? '-rotate-90' : ''}`} />
       </button>
 
       {/* Scrollable body */}
