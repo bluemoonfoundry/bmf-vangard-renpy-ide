@@ -873,15 +873,15 @@ async function updateApplicationMenu() {
         label: 'View',
         submenu: [
             {
-              label: 'Story Canvas',
+              label: 'Project Canvas',
               click: (item, focusedWindow) => { if (focusedWindow) focusedWindow.webContents.send('menu-command', { command: 'open-static-tab', type: 'canvas' }); }
             },
             {
-              label: 'Route Canvas',
+              label: 'Flow Canvas',
               click: (item, focusedWindow) => { if (focusedWindow) focusedWindow.webContents.send('menu-command', { command: 'open-static-tab', type: 'route-canvas' }); }
             },
             {
-              label: 'Choice Canvas',
+              label: 'Choices Canvas',
               click: (item, focusedWindow) => { if (focusedWindow) focusedWindow.webContents.send('menu-command', { command: 'open-static-tab', type: 'choice-canvas' }); }
             },
             {
@@ -2121,6 +2121,21 @@ app.whenReady().then(async () => {
         broadcastToAllWindows('app:settings-warning', warning);
     }
     return settings;
+  });
+
+  // Takes no paths from the renderer: it only reports on the saved recent list.
+  ipcMain.handle('app:get-missing-recent-projects', async () => {
+    const { settings } = await loadAppSettings();
+    const recent = Array.isArray(settings?.recentProjects) ? settings.recentProjects : [];
+    const missing = await Promise.all(recent.map(async (p) => {
+      try {
+        await fs.access(p);
+        return null;
+      } catch (error) {
+        return error.code === 'ENOENT' ? p : null;
+      }
+    }));
+    return missing.filter(Boolean);
   });
 
   ipcMain.handle('app:save-settings', async (event, settings) => {

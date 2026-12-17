@@ -1718,6 +1718,7 @@ declare global {
           refreshProject: (path: string) => Promise<ProjectLoadResult>;
           readFile: (path: string) => Promise<string>;
           fileExists: (path: string) => Promise<boolean>;
+          getMissingRecentProjects: () => Promise<string[]>;
           writeFile: (path: string, content: string, encoding?: string) => Promise<{ success: boolean; error?: string }>;
           /** Writes all files or none (journaled transaction rooted at the open project). */
           saveFiles: (files: { path: string; content: string }[]) => Promise<SaveFilesResult>;

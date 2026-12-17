@@ -48,6 +48,7 @@ import UserSnippetModal from '@/components/UserSnippetModal';
 import NewProjectWizardModal from '@/components/NewProjectWizardModal';
 import { MenuConstructorModal } from '@/components/MenuConstructorModal';
 import FirstRunTutorial from '@/components/FirstRunTutorial';
+import RecentProjects from '@/components/RecentProjects';
 import { SearchProvider } from '@/contexts/SearchContext';
 import { DualPaneContext } from '@/contexts/DualPaneContext';
 import type { DualPaneContextValue } from '@/contexts/DualPaneContext';
@@ -392,7 +393,7 @@ const App: React.FC = () => {
     toggleSidebar: _toggleSidebar,
     updateSidebarWidth: _updateSidebarWidth,
     addRecentProject: _addRecentProject,
-    removeRecentProject: _removeRecentProject,
+    removeRecentProject,
     clearRecentProjects: _clearRecentProjects,
     resetAppSettings: _resetAppSettings,
     resetProjectSettings: _resetProjectSettings,
@@ -2298,29 +2299,11 @@ const App: React.FC = () => {
                     </button>
                   </div>
                 )}
-                {appSettings.recentProjects.length > 0 && (
-                  <div className="pt-6 border-t border-gray-200 dark:border-gray-700 text-left">
-                    <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Recent Projects</h3>
-                    <div className="space-y-1 max-h-64 overflow-y-auto">
-                      {appSettings.recentProjects.map((p, i) => {
-                        const folderName = p.replace(/[/\\]$/, '').split(/[/\\]/).pop();
-                        return (
-                          <button
-                            key={i}
-                            onClick={() => handleOpenWithRenpyCheck(p)}
-                            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group flex items-center gap-3"
-                          >
-                            <MsFolderOpen className="h-4 w-4 flex-shrink-0 text-gray-400 group-hover:text-indigo-500" />
-                            <div className="min-w-0">
-                              <p className="text-sm font-medium text-gray-900 dark:text-gray-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{folderName}</p>
-                              <p className="text-xs text-gray-500 truncate">{p}</p>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+                <RecentProjects
+                  projects={appSettings.recentProjects}
+                  onOpen={handleOpenWithRenpyCheck}
+                  onRemove={removeRecentProject}
+                />
               </div>
             </div>
           ) : (
@@ -2413,7 +2396,7 @@ const App: React.FC = () => {
           <div style={{ width: appSettings.rightSidebarWidth }} className="flex-none relative border-l border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
             <button
               onClick={() => updateAppSettings(draft => { draft.isRightSidebarOpen = false })}
-              className="absolute top-3 right-3 z-10 p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+              className="absolute top-1 left-3 z-10 p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
               title="Collapse Right Sidebar"
             >
               <MsKeyboardArrowRight className="h-4 w-4" />

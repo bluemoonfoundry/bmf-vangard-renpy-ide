@@ -255,10 +255,9 @@ export function useCanvasLayout({
           draft.storyCanvasLayoutVersion = getStoryLayoutVersion();
         });
         setHasUnsavedSettings(true);
-        addToast('Story graph changed. Layout preserved; use Redraw to reorganize.', 'info');
       } else {
         applyStoryLayout(layoutMode, groupingMode, {
-          showToast: pendingRefresh.hasSavedLayouts,
+          showToast: false,
           successMessage: pendingRefresh.hasSavedLayouts
             ? 'Story layout refreshed for changed graph'
             : 'Story layout generated',
@@ -313,10 +312,9 @@ export function useCanvasLayout({
           draft.routeCanvasLayoutVersion = getRouteCanvasLayoutVersion();
         });
         setHasUnsavedSettings(true);
-        addToast('Route graph changed. Layout preserved; use Redraw to reorganize.', 'info');
       } else {
         applyRouteLayout(layoutMode, groupingMode, {
-          showToast: pendingRefresh.hasSavedLayouts,
+          showToast: false,
           successMessage: pendingRefresh.hasSavedLayouts
             ? 'Route layout refreshed for changed graph'
             : 'Route layout generated',
