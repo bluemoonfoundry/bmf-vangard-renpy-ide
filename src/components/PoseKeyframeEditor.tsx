@@ -4,6 +4,7 @@
  * value for every property in the owning timeline's `properties` set, and
  * easing. Opened by clicking a keyframe dot in `TimelineRow`.
  */
+import { MsClose } from '@/components/icons';
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import type { AnimatableProperty, PoseKeyframe } from '@/types';
@@ -80,9 +81,7 @@ const PoseKeyframeEditor: React.FC<PoseKeyframeEditorProps> = ({ keyframe, prope
         <header className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
           <h2 id="pose-keyframe-editor-title" className="text-lg font-bold text-gray-900 dark:text-gray-100">Keyframe</h2>
           <button ref={closeButtonRef} onClick={onClose} aria-label="Close" className="text-secondary hover:text-primary p-1">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <MsClose className="h-5 w-5" />
           </button>
         </header>
 

@@ -5,6 +5,7 @@
  * Integration: used inside a character manager panel; persists via `onSave`; reads available
  * images from `AssetContext` passed as props.
  */
+import { MsClose, MsKeyboardArrowDown, MsPerson } from '@/components/icons';
 import React, { useState, useEffect, useMemo, memo } from 'react';
 import type { Character, ProjectImage, ImageMetadata, RenpyAnalysisResult, Block } from '@/types';
 import { groupUsageLocations } from '@/lib/usageLocations';
@@ -254,10 +255,7 @@ const CharacterEditorView: React.FC<CharacterEditorViewProps> = ({ character, on
                                 <img src={portraitDataUrl} alt="Character portrait" className="w-full h-full object-contain object-center" />
                             ) : (
                                 <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-500 select-none px-4 text-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" viewBox="0 0 24 24" fill="none">
-                                        <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.5"/>
-                                        <path d="M4 20c0-4.418 3.582-7 8-7s8 2.582 8 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                                    </svg>
+                                    <MsPerson className="h-16 w-16" />
                                     <span className="text-sm">Drag an image here or double-click to choose one</span>
                                 </div>
                             )}
@@ -269,7 +267,7 @@ const CharacterEditorView: React.FC<CharacterEditorViewProps> = ({ character, on
                                     aria-label="Remove portrait"
                                     className="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center text-sm leading-none"
                                 >
-                                    ×
+                                    <MsClose className="h-4 w-4" />
                                 </button>
                             )}
                         </div>
@@ -365,9 +363,7 @@ const CharacterEditorView: React.FC<CharacterEditorViewProps> = ({ character, on
                         onClick={() => setAdvancedExpanded(e => !e)}
                         className="w-full flex items-center gap-2 text-lg font-semibold border-b pb-2 border-gray-300 dark:border-gray-700 text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                     >
-                        <svg className={`w-4 h-4 flex-none transition-transform ${advancedExpanded ? '' : '-rotate-90'}`} viewBox="0 0 12 12" fill="none">
-                            <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
+                        <MsKeyboardArrowDown className={`w-4 h-4 flex-none transition-transform ${advancedExpanded ? '' : '-rotate-90'}`} />
                         Advanced Properties
                     </button>
 

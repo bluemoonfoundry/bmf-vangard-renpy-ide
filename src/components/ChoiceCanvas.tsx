@@ -1,3 +1,4 @@
+import { MsWarningFilled } from '@/components/icons';
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import StickyNoteComponent from './StickyNote';
 import CanvasContextMenu from './CanvasContextMenu';
@@ -1068,7 +1069,7 @@ const ChoiceCanvas: React.FC<ChoiceCanvasProps> = ({
               Choice pill
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-amber-500 text-base leading-none shrink-0">⚠</span>
+              <MsWarningFilled className="h-4 w-4 text-icon-warning shrink-0" />
               Conditional choice (if …)
             </div>
             <div className="mt-2 pt-2 border-t border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500">

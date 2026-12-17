@@ -4,6 +4,7 @@
  * Displays searchable list of templates with preview.
  */
 
+import { MsClose } from '@/components/icons';
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { MenuTemplate } from '@/types';
@@ -96,9 +97,7 @@ export function MenuTemplatePickerModal({
             className="text-secondary hover:text-primary"
             aria-label="Close"
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <MsClose className="w-6 h-6" />
           </button>
         </div>
 

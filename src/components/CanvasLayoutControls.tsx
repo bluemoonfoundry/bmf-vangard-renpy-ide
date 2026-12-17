@@ -6,6 +6,7 @@
  * Integration: used in `StoryCanvas` and `ChoiceCanvas` toolboxes; state managed by the parent
  * canvas via `ProjectSettings` persisted in `App.tsx`.
  */
+import { MsBlock, MsEast, MsFolderSpecial, MsHub, MsShare, MsSouth, MsWorkspaces } from '@/components/icons';
 import React from 'react';
 import type { StoryCanvasGroupingMode, StoryCanvasLayoutMode } from '@/types';
 
@@ -118,10 +119,7 @@ const CanvasLayoutControls: React.FC<CanvasLayoutControlsProps> = ({
                 title="Flow top to bottom"
                 onClick={() => onChangeLayoutMode('flow-td')}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M5 4.5A1.5 1.5 0 016.5 3h1A1.5 1.5 0 019 4.5v3A1.5 1.5 0 017.5 9h-1A1.5 1.5 0 015 7.5v-3zM11 12.5a1.5 1.5 0 011.5-1.5h1a1.5 1.5 0 011.5 1.5v3a1.5 1.5 0 01-1.5 1.5h-1a1.5 1.5 0 01-1.5-1.5v-3z" />
-                  <path d="M9 8.5v4.793l1.146-1.147a1 1 0 011.414 1.414l-2.853 2.853a1 1 0 01-1.414 0L4.44 13.56a1 1 0 011.414-1.414L7 13.293V8.5a1 1 0 112 0z" />
-                </svg>
+                <MsSouth className={iconClass} />
               </LayoutIconButton>
             )}
             {allowedLayoutModes.includes('flow-lr') && (
@@ -130,10 +128,7 @@ const CanvasLayoutControls: React.FC<CanvasLayoutControlsProps> = ({
                 title="Flow left to right"
                 onClick={() => onChangeLayoutMode('flow-lr')}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M3 6.5A1.5 1.5 0 014.5 5h3A1.5 1.5 0 019 6.5v1A1.5 1.5 0 017.5 9h-3A1.5 1.5 0 013 7.5v-1zM11 12.5A1.5 1.5 0 0112.5 11h3a1.5 1.5 0 011.5 1.5v1a1.5 1.5 0 01-1.5 1.5h-3a1.5 1.5 0 01-1.5-1.5v-1z" />
-                  <path d="M8.5 7h4.793l-1.147-1.146a1 1 0 111.414-1.414l2.853 2.853a1 1 0 010 1.414l-2.853 2.853a1 1 0 11-1.414-1.414L13.293 9H8.5a1 1 0 110-2z" />
-                </svg>
+                <MsEast className={iconClass} />
               </LayoutIconButton>
             )}
             {allowedLayoutModes.includes('connected-components') && (
@@ -142,10 +137,7 @@ const CanvasLayoutControls: React.FC<CanvasLayoutControlsProps> = ({
                 title="Separate connected components"
                 onClick={() => onChangeLayoutMode('connected-components')}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M3 5.5A1.5 1.5 0 014.5 4h3A1.5 1.5 0 019 5.5v2A1.5 1.5 0 017.5 9h-3A1.5 1.5 0 013 7.5v-2zM11 12.5a1.5 1.5 0 011.5-1.5h3a1.5 1.5 0 011.5 1.5v2a1.5 1.5 0 01-1.5 1.5h-3a1.5 1.5 0 01-1.5-1.5v-2z" />
-                  <path d="M7 10.5a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1z" />
-                </svg>
+                <MsWorkspaces className={iconClass} />
               </LayoutIconButton>
             )}
             {allowedLayoutModes.includes('clustered-flow') && (
@@ -154,10 +146,7 @@ const CanvasLayoutControls: React.FC<CanvasLayoutControlsProps> = ({
                 title="Clustered flow"
                 onClick={() => onChangeLayoutMode('clustered-flow')}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M3 4.5A1.5 1.5 0 014.5 3h4A1.5 1.5 0 0110 4.5v4A1.5 1.5 0 018.5 10h-4A1.5 1.5 0 013 8.5v-4zM10 11.5A1.5 1.5 0 0111.5 10h4a1.5 1.5 0 011.5 1.5v4a1.5 1.5 0 01-1.5 1.5h-4a1.5 1.5 0 01-1.5-1.5v-4z" />
-                  <path d="M9 9l2 2M9 11l2-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
+                <MsHub className={iconClass} />
               </LayoutIconButton>
             )}
           </div>
@@ -173,32 +162,21 @@ const CanvasLayoutControls: React.FC<CanvasLayoutControlsProps> = ({
               title="No grouping"
               onClick={() => onChangeGroupingMode('none')}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                <path d="M4 4.5A1.5 1.5 0 015.5 3h9A1.5 1.5 0 0116 4.5v9a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 014 13.5v-9z" />
-                <path d="M5 15L15 5" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
+              <MsBlock className={iconClass} />
             </LayoutIconButton>
             <LayoutIconButton
               active={groupingMode === 'connected-component'}
               title="Group by connected component"
               onClick={() => onChangeGroupingMode('connected-component')}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                <circle cx="5" cy="6" r="2.2" />
-                <circle cx="15" cy="6" r="2.2" />
-                <circle cx="10" cy="14" r="2.2" />
-                <path d="M7 7.5l2 4M13 7.5l-2 4M7.2 6h5.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
+              <MsShare className={iconClass} />
             </LayoutIconButton>
             <LayoutIconButton
               active={groupingMode === 'filename-prefix'}
               title="Group by filename prefix"
               onClick={() => onChangeGroupingMode('filename-prefix')}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className={iconClass} viewBox="0 0 20 20" fill="currentColor">
-                <path d="M3 5.5A1.5 1.5 0 014.5 4h4l1.2 1.5h6.8A1.5 1.5 0 0118 7v7.5a1.5 1.5 0 01-1.5 1.5h-12A1.5 1.5 0 013 14.5v-9z" />
-                <path d="M6 9.25A1.25 1.25 0 017.25 8h2.5A1.25 1.25 0 0111 9.25v1.5A1.25 1.25 0 019.75 12h-2.5A1.25 1.25 0 016 10.75v-1.5zM12 9.25A1.25 1.25 0 0113.25 8h.5A1.25 1.25 0 0115 9.25v1.5A1.25 1.25 0 0113.75 12h-.5A1.25 1.25 0 0112 10.75v-1.5z" fill="white" />
-              </svg>
+              <MsFolderSpecial className={iconClass} />
             </LayoutIconButton>
           </div>
         </div>

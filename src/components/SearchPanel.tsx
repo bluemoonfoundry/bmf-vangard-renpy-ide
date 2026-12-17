@@ -8,6 +8,7 @@
  */
 
 
+import { MsKeyboardArrowRight } from '@/components/icons';
 import React, { useState, useMemo } from 'react';
 import { useSearch } from '@/contexts/SearchContext';
 
@@ -84,7 +85,7 @@ const SearchPanel: React.FC = () => {
             <div className="flex-none p-2 space-y-2 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center space-x-1">
                     <button onClick={() => setShowReplace(!showReplace)} className="p-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
-                        <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-transform ${showReplace ? 'rotate-90' : ''}`} viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                        <MsKeyboardArrowRight className={`h-4 w-4 transition-transform ${showReplace ? 'rotate-90' : ''}`} />
                     </button>
                     <div className="flex-grow space-y-1">
                         <div className="flex items-center space-x-2">
@@ -158,7 +159,7 @@ const SearchPanel: React.FC = () => {
                 {results.map(fileResult => (
                     <div key={fileResult.filePath}>
                         <button onClick={() => toggleExpandFile(fileResult.filePath)} className="w-full flex items-center text-left py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
-                            <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 mr-1 transition-transform ${expandedFiles.has(fileResult.filePath) ? 'rotate-90' : ''}`} viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" /></svg>
+                            <MsKeyboardArrowRight className={`h-4 w-4 mr-1 transition-transform ${expandedFiles.has(fileResult.filePath) ? 'rotate-90' : ''}`} />
                             <span className="font-semibold text-sm truncate">{fileResult.filePath}</span>
                             <span className="ml-2 text-xs text-gray-400 bg-gray-200 dark:bg-gray-600 rounded-full px-1.5">{fileResult.matches.length}</span>
                         </button>

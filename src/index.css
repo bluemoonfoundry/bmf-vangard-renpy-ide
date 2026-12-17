@@ -338,6 +338,12 @@ html.dark .heatmap-highlight {
 }
 
 /* Synthwave font */
+/* Icon colours by meaning. Each role has a light and a dark shade, with Solarized's own hues. */
+:root { --icon-error: #dc2626; --icon-warning: #d97706; --icon-success: #16a34a; --icon-info: #2563eb; }
+.dark { --icon-error: #f87171; --icon-warning: #fbbf24; --icon-success: #4ade80; --icon-info: #60a5fa; }
+.theme-solarized-light,
+.dark.theme-solarized-dark { --icon-error: #dc322f; --icon-warning: #b58900; --icon-success: #859900; --icon-info: #268bd2; }
+
 .dark.theme-synthwave body {
   font-family: var(--font-ui);
 }

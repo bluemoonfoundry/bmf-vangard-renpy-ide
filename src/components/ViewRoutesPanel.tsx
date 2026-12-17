@@ -7,6 +7,7 @@
  * Integration: rendered by `RouteCanvas` (or via `CanvasToolbox`); receives `IdentifiedRoute[]`
  * from `useRenpyAnalysis` route analysis.
  */
+import { MsKeyboardArrowDown } from '@/components/icons';
 import React, { useState } from 'react';
 import type { IdentifiedRoute } from '@/types';
 
@@ -50,14 +51,7 @@ const ViewRoutesPanel: React.FC<ViewRoutesPanelProps> = ({
         title="Auto-detected distinct execution paths through the story"
       >
         <span>Routes ({routes.length}{routesTruncated ? '+' : ''})</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className={`h-4 w-4 text-gray-400 transition-transform ${isCollapsed ? '-rotate-90' : ''}`}
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-        </svg>
+        <MsKeyboardArrowDown className={`h-4 w-4 text-gray-400 transition-transform ${isCollapsed ? '-rotate-90' : ''}`} />
       </button>
       {!isCollapsed && (
         // max-h-60 ≈ 240px ≈ 10 routes before scrolling

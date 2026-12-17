@@ -4,6 +4,7 @@
  * save-to-file for a Markdown/CSV report (~90 lines).
  * Integration: used by `DiagnosticsPanel` and `StatsView` to export their current data.
  */
+import { MsDownload, MsKeyboardArrowDown } from '@/components/icons';
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import CopyButton from '@/components/CopyButton';
@@ -74,13 +75,9 @@ const ExportMenu: React.FC<ExportMenuProps> = ({ getMarkdown, getCSV, filenameBa
         disabled={disabled}
         className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed flex-none"
       >
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M7 10l5 5 5-5M12 15V3" />
-        </svg>
+        <MsDownload className="w-3.5 h-3.5" />
         {label}
-        <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
+        <MsKeyboardArrowDown className="w-2.5 h-2.5" />
       </button>
 
       {open && createPortal(

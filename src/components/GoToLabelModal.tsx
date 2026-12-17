@@ -6,6 +6,7 @@
  * Integration: opened via Cmd/Ctrl+G shortcut in any canvas; `items` list is provided by the
  * parent canvas (labels for RouteCanvas, blocks for StoryCanvas).
  */
+import { MsSearch, MsUnfoldMore } from '@/components/icons';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalAccessibility } from '@/hooks/useModalAccessibility';
@@ -146,9 +147,7 @@ const GoToLabelModal: React.FC<GoToLabelModalProps> = ({
       >
         {/* Header */}
         <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-700">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-indigo-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+          <MsSearch className="h-4 w-4 text-indigo-400 flex-shrink-0" />
           <span id="goto-modal-title" className="text-xs font-semibold uppercase tracking-widest text-gray-400 flex-shrink-0">
             {title}
           </span>
@@ -179,9 +178,7 @@ const GoToLabelModal: React.FC<GoToLabelModalProps> = ({
                 onMouseEnter={() => setActiveIndex(i)}
                 onMouseDown={() => onSelect(item.id)}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className={`h-3.5 w-3.5 flex-shrink-0 ${i === activeIndex ? 'text-indigo-200' : 'text-gray-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 7l3-3 3 3m0 10l-3 3-3-3" />
-                </svg>
+                <MsUnfoldMore className={`h-3.5 w-3.5 flex-shrink-0 ${i === activeIndex ? 'text-indigo-200' : 'text-gray-500'}`} />
                 <span className="font-mono">{item.label}</span>
               </li>
             ))}

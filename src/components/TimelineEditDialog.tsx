@@ -8,6 +8,7 @@
  * canvas convention -- see CLAUDE.md). Opened from a `TimelineRow` summary
  * row (double-click) or immediately after adding a new timeline.
  */
+import { MsClose } from '@/components/icons';
 import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { AnimatableProperty, PoseKeyframe, SpriteTimeline } from '@/types';
@@ -144,9 +145,7 @@ const TimelineEditDialog: React.FC<TimelineEditDialogProps> = ({
         <header className="px-4 py-3 border-b border-primary flex items-center justify-between">
           <h2 id="timeline-edit-dialog-title" className="text-lg font-bold">Edit Timeline</h2>
           <button onClick={onClose} aria-label="Close" className="text-secondary hover:text-primary p-1">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <MsClose className="h-5 w-5" />
           </button>
         </header>
 

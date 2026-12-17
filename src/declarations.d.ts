@@ -1,3 +1,5 @@
+/// <reference types="vite-plugin-svgr/client" />
+
 // Allow TypeScript to import static assets bundled by Vite
 declare module '*.png' {
   const src: string;

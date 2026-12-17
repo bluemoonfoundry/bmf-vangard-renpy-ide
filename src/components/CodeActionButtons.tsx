@@ -1,3 +1,4 @@
+import { MsCheck, MsContentCopy } from '@/components/icons';
 import React, { useState } from 'react';
 import { logger } from '@/lib/logger';
 
@@ -52,17 +53,12 @@ export default function CodeActionButtons({ code, size = 'sm', className = '' }:
             >
                 {copied ? (
                     <>
-                        <svg viewBox="0 0 12 12" className={iconClass} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M2 6l3 3 5-5" />
-                        </svg>
+                        <MsCheck className={iconClass} />
                         Copied!
                     </>
                 ) : (
                     <>
-                        <svg viewBox="0 0 12 12" className={iconClass} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="4" y="1" width="7" height="8" rx="1" />
-                            <path d="M1 4v7h7" />
-                        </svg>
+                        <MsContentCopy className={iconClass} />
                         Copy
                     </>
                 )}

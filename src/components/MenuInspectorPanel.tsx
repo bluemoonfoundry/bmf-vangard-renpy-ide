@@ -6,6 +6,7 @@
  * `CanvasToolbox`; exports `SelectedMenu` and `MenuPopoverChoice` interfaces.
  * Integration: rendered by `RouteCanvas`; selected menu set when the user clicks a menu edge group.
  */
+import { MsKeyboardArrowDown, MsOpenInNew } from '@/components/icons';
 import React from 'react';
 
 export interface MenuPopoverChoice {
@@ -64,14 +65,7 @@ const MenuInspectorPanel: React.FC<MenuInspectorPanelProps> = ({
             </span>
           )}
         </div>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className={`h-4 w-4 text-gray-400 shrink-0 transition-transform ml-1 ${isOpen ? '' : '-rotate-90'}`}
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-        </svg>
+        <MsKeyboardArrowDown className={`h-4 w-4 text-gray-400 shrink-0 transition-transform ml-1 ${isOpen ? '' : '-rotate-90'}`} />
       </button>
       {isOpen && (
         !selectedMenu ? (
@@ -126,7 +120,7 @@ const MenuInspectorPanel: React.FC<MenuInspectorPanelProps> = ({
                   className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 hover:underline"
                   onClick={() => onOpenEditor(firstChoice.blockId, selectedMenu.menuLine)}
                 >
-                  Open in editor ↗
+                  Open in editor <MsOpenInNew className="inline-block align-text-bottom h-3 w-3" />
                 </button>
               )}
             </div>

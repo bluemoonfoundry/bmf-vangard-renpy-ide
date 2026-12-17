@@ -6,6 +6,7 @@
  * Integration: opened as a static tab from `Toolbar`; reads `blocks`, `analysisResult`, route
  * analysis, image/audio metadata, and diagnostic counts from `App.tsx` props.
  */
+import { MsArrowDownward, MsArrowUpward, MsBarChart, MsCheck, MsCheckCircleFilled, MsKeyboardArrowDown, MsOpenInNew, MsProgressActivity, MsRadioButtonUnchecked, MsSearch, MsSwapVert, MsWarningFilled } from '@/components/icons';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid,
@@ -170,10 +171,7 @@ function computePathStats(
 // ── Shared components ─────────────────────────────────────────────────────────
 
 const InlineSpinner: React.FC = () => (
-  <svg className="animate-spin h-5 w-5 text-indigo-400 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-  </svg>
+  <MsProgressActivity className="animate-spin h-5 w-5 text-indigo-400 inline-block" />
 );
 
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -229,7 +227,7 @@ const CharacterTable: React.FC<{
 
   const SortIcon: React.FC<{ col: SortKey }> = ({ col }) => (
     <span className={`ml-1 ${sortKey === col ? 'text-primary' : 'text-secondary opacity-40'}`}>
-      {sortKey === col ? (sortDir === 'asc' ? '↑' : '↓') : '↕'}
+      {sortKey === col ? (sortDir === 'asc' ? <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /> : <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" />) : <MsSwapVert className="inline-block align-text-bottom h-3 w-3" />}
     </span>
   );
 
@@ -313,7 +311,7 @@ const PerfStatCard: React.FC<{ label: string; valueMs: number | null; targetMs?:
           {valueMs === null
             ? <span className="text-secondary">target: {formatMs(targetMs)}</span>
             : met
-              ? <span className="text-green-500">target {formatMs(targetMs)} ✓</span>
+              ? <span className="text-green-500">target {formatMs(targetMs)} <MsCheck className="inline-block align-text-bottom h-3.5 w-3.5" /></span>
               : exceeded
                 ? <span className="text-red-500">over target ({formatMs(targetMs)})</span>
                 : null}
@@ -763,9 +761,7 @@ const StatsView: React.FC<StatsViewProps> = ({
   if (blocks.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-secondary gap-3">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 opacity-30" viewBox="0 0 20 20" fill="currentColor">
-          <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
-        </svg>
+        <MsBarChart className="h-12 w-12 opacity-30" />
         <p className="text-lg font-medium">No script loaded yet</p>
         <p className="text-sm">Open a project to see statistics.</p>
       </div>
@@ -921,10 +917,7 @@ const StatsView: React.FC<StatsViewProps> = ({
                     <td className="px-3 py-2 text-xs text-secondary tabular-nums">{node.startLine + 1}</td>
                     {onOpenEditor && (
                       <td className="px-3 py-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 text-orange-400 opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 20 20" fill="currentColor">
-                          <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
-                          <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
-                        </svg>
+                        <MsOpenInNew className="h-3.5 w-3.5 text-orange-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </td>
                     )}
                   </tr>
@@ -1052,7 +1045,7 @@ const StatsView: React.FC<StatsViewProps> = ({
           value={
             diagnosticsErrorCount > 0
               ? <span className="text-red-500">{diagnosticsErrorCount}</span>
-              : <span className="text-green-500">✓</span>
+              : <span className="text-green-500"><MsCheck data-testid="no-errors-check" className="inline-block align-text-bottom h-3.5 w-3.5" /></span>
           }
           sub={diagnosticsErrorCount > 0 ? 'open Diagnostics tab →' : 'project looks clean'}
           onClick={diagnosticsErrorCount > 0 ? onOpenDiagnostics : undefined}
@@ -1240,9 +1233,7 @@ const StatsView: React.FC<StatsViewProps> = ({
             </div>
             {/* Text search */}
             <div className="relative flex-1 min-w-[140px]">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+              <MsSearch className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-secondary" />
               <input
                 type="text"
                 placeholder="Filter assets…"
@@ -1263,19 +1254,19 @@ const StatsView: React.FC<StatsViewProps> = ({
                     className="px-3 py-2 text-left font-semibold cursor-pointer select-none"
                     onClick={() => toggleCoverageSort('name')}
                   >
-                    Asset {coverageSortKey === 'name' ? (coverageSortDir === 'asc' ? '↑' : '↓') : <span className="opacity-40">↕</span>}
+                    Asset {coverageSortKey === 'name' ? (coverageSortDir === 'asc' ? <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /> : <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" />) : <span className="opacity-40"><MsSwapVert className="inline-block align-text-bottom h-3 w-3" /></span>}
                   </th>
                   <th
                     className="px-3 py-2 text-left font-semibold cursor-pointer select-none w-20"
                     onClick={() => toggleCoverageSort('type')}
                   >
-                    Type {coverageSortKey === 'type' ? (coverageSortDir === 'asc' ? '↑' : '↓') : <span className="opacity-40">↕</span>}
+                    Type {coverageSortKey === 'type' ? (coverageSortDir === 'asc' ? <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /> : <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" />) : <span className="opacity-40"><MsSwapVert className="inline-block align-text-bottom h-3 w-3" /></span>}
                   </th>
                   <th
                     className="px-3 py-2 text-left font-semibold cursor-pointer select-none w-36"
                     onClick={() => toggleCoverageSort('status')}
                   >
-                    Status {coverageSortKey === 'status' ? (coverageSortDir === 'asc' ? '↑' : '↓') : <span className="opacity-40">↕</span>}
+                    Status {coverageSortKey === 'status' ? (coverageSortDir === 'asc' ? <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /> : <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" />) : <span className="opacity-40"><MsSwapVert className="inline-block align-text-bottom h-3 w-3" /></span>}
                   </th>
                 </tr>
               </thead>
@@ -1292,19 +1283,19 @@ const StatsView: React.FC<StatsViewProps> = ({
                     <td className="px-3 py-2">
                       {row.status === 'referenced' && (
                         <span className="inline-flex items-center gap-1 text-xs text-green-600 dark:text-green-400">
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+                          <MsCheckCircleFilled className="h-3.5 w-3.5" />
                           Referenced
                         </span>
                       )}
                       {row.status === 'missing' && (
                         <span className="inline-flex items-center gap-1 text-xs text-orange-600 dark:text-orange-400">
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
+                          <MsWarningFilled className="h-3.5 w-3.5" />
                           Missing from disk
                         </span>
                       )}
                       {row.status === 'orphaned' && (
                         <span className="inline-flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500">
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>
+                          <MsRadioButtonUnchecked className="h-3.5 w-3.5" />
                           Unreferenced
                         </span>
                       )}
@@ -1363,9 +1354,7 @@ const StatsView: React.FC<StatsViewProps> = ({
               ))}
             </div>
             <div className="relative flex-1 min-w-[140px]">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+              <MsSearch className="h-3.5 w-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-secondary" />
               <input
                 type="text"
                 placeholder="Filter variables…"
@@ -1383,11 +1372,11 @@ const StatsView: React.FC<StatsViewProps> = ({
               <thead>
                 <tr className="bg-tertiary border-b border-primary text-secondary text-xs">
                   <th className="px-3 py-2 text-left font-semibold cursor-pointer select-none" onClick={() => toggleVarCoverageSort('name')}>
-                    Variable {varCoverageSortKey === 'name' ? (varCoverageSortDir === 'asc' ? '↑' : '↓') : <span className="opacity-40">↕</span>}
+                    Variable {varCoverageSortKey === 'name' ? (varCoverageSortDir === 'asc' ? <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /> : <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" />) : <span className="opacity-40"><MsSwapVert className="inline-block align-text-bottom h-3 w-3" /></span>}
                   </th>
                   <th className="px-3 py-2 text-left font-semibold w-24">Type</th>
                   <th className="px-3 py-2 text-left font-semibold cursor-pointer select-none w-36" onClick={() => toggleVarCoverageSort('status')}>
-                    Status {varCoverageSortKey === 'status' ? (varCoverageSortDir === 'asc' ? '↑' : '↓') : <span className="opacity-40">↕</span>}
+                    Status {varCoverageSortKey === 'status' ? (varCoverageSortDir === 'asc' ? <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /> : <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" />) : <span className="opacity-40"><MsSwapVert className="inline-block align-text-bottom h-3 w-3" /></span>}
                   </th>
                   <th className="px-3 py-2 text-left font-semibold w-28">Locations</th>
                 </tr>
@@ -1418,12 +1407,12 @@ const StatsView: React.FC<StatsViewProps> = ({
                       <td className="px-3 py-2">
                         {row.status === 'referenced' ? (
                           <span className="inline-flex items-center gap-1 text-xs text-green-600 dark:text-green-400">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+                            <MsCheckCircleFilled className="h-3.5 w-3.5" />
                             Referenced
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>
+                            <MsRadioButtonUnchecked className="h-3.5 w-3.5" />
                             Unreferenced
                           </span>
                         )}
@@ -1432,9 +1421,7 @@ const StatsView: React.FC<StatsViewProps> = ({
                         {row.locations.length > 0 ? (
                           <span className="inline-flex items-center gap-1">
                             {row.locations.length} location{row.locations.length !== 1 ? 's' : ''}
-                            <svg className={`w-3 h-3 transition-transform ${expandedVarNames.has(row.name) ? '' : '-rotate-90'}`} viewBox="0 0 12 12" fill="none">
-                              <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
+                            <MsKeyboardArrowDown className={`w-3 h-3 transition-transform ${expandedVarNames.has(row.name) ? '' : '-rotate-90'}`} />
                           </span>
                         ) : '—'}
                       </td>
@@ -1508,7 +1495,7 @@ const StatsView: React.FC<StatsViewProps> = ({
               </p>
               <p className="text-xs text-secondary">
                 {fps !== null
-                  ? fps >= 55 ? <span className="text-green-500">60 fps target ✓</span> : fps >= 30 ? <span className="text-yellow-500">below 60 fps</span> : <span className="text-red-500">low fps</span>
+                  ? fps >= 55 ? <span className="text-green-500">60 fps target <MsCheck className="inline-block align-text-bottom h-3.5 w-3.5" /></span> : fps >= 30 ? <span className="text-yellow-500">below 60 fps</span> : <span className="text-red-500">low fps</span>
                   : 'live while tab is open'}
               </p>
             </div>

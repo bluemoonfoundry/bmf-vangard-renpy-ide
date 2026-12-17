@@ -7,6 +7,7 @@
  * navigates via `onFindDefinition` which opens the file and scrolls to the line.
  */
 
+import { MsOpenInNew } from '@/components/icons';
 import React, { useMemo } from 'react';
 import type { RenpyScreen } from '@/types';
 import { useVirtualList } from '@/hooks/useVirtualList';
@@ -50,7 +51,7 @@ const ScreenManager: React.FC<ScreenManagerProps> = ({ screens, onFindDefinition
                                 </div>
                                 <div className="flex items-center space-x-1 flex-shrink-0 pl-2">
                                     <button onClick={() => onFindDefinition(screen.name)} title="Go to definition" aria-label={`Go to definition of ${screen.name}`} className="p-1 text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded">
-                                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                                       <MsOpenInNew className="h-4 w-4" />
                                     </button>
                                 </div>
                             </div>

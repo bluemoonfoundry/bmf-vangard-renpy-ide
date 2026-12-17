@@ -7,6 +7,7 @@
  * Uses graph layout algorithm to arrange nodes without overlap.
  */
 
+import { MsArrowDownward, MsArrowUpward, MsClose, MsKeyboardArrowDown, MsKeyboardArrowLeft, MsKeyboardArrowRight, MsMenu, MsNorthEast, MsOpenInNew, MsRoute, MsSouthEast, MsSwapVert, MsTrendingFlat } from '@/components/icons';
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import LabelBlock from './LabelBlock';
 import FileBlock from './FileBlock';
@@ -1416,7 +1417,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
             aria-label="Back"
             className="h-8 w-8 shrink-0 rounded-md border border-gray-200 dark:border-gray-700 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="mx-auto h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 9H16a1 1 0 110 2H8.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" /></svg>
+            <MsKeyboardArrowLeft className="mx-auto h-4 w-4" />
           </button>
           <button
             onClick={() => applyHistoryEntry(navHistoryIndex + 1)}
@@ -1425,7 +1426,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
             aria-label="Forward"
             className="h-8 w-8 shrink-0 rounded-md border border-gray-200 dark:border-gray-700 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="mx-auto h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 11H4a1 1 0 110-2h7.586L7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+            <MsKeyboardArrowRight className="mx-auto h-4 w-4" />
           </button>
           <input
             value={routeSearchQuery}
@@ -1469,7 +1470,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
             </div>
             <div className="flex gap-1">
               {(['downstream', 'upstream', 'connected'] as const).map(mode => {
-                const labels: Record<typeof mode, string> = { downstream: 'Down ↓', upstream: 'Up ↑', connected: 'Both ↕' };
+                const labels: Record<typeof mode, React.ReactNode> = { downstream: <>Down <MsArrowDownward className="inline-block align-text-bottom h-3 w-3" /></>, upstream: <>Up <MsArrowUpward className="inline-block align-text-bottom h-3 w-3" /></>, connected: <>Both <MsSwapVert className="inline-block align-text-bottom h-3 w-3" /></> };
                 const titles: Record<typeof mode, string> = {
                   downstream: 'Show only nodes reachable from selection',
                   upstream: 'Show only nodes that lead to selection',
@@ -1498,7 +1499,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                   onClick={() => setFocusMode('none')}
                   className="rounded-md border border-gray-200 dark:border-gray-700 px-2 py-1 text-xs text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
-                  ✕
+                  <MsClose className="inline-block align-text-bottom h-3 w-3" />
                 </button>
               )}
             </div>
@@ -1518,16 +1519,16 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                   onClick={() => setOverlayMode('none')}
                   className="text-[10px] text-red-400 hover:text-red-500 dark:hover:text-red-300"
                 >
-                  ✕ Clear
+                  <MsClose className="inline-block align-text-bottom h-3 w-3" /> Clear
                 </button>
               )}
             </div>
             <div className="grid grid-cols-2 gap-1">
               {([
-                ['hubs',          'Hubs ↘',   'sky',    'Nodes with ≥3 incoming links — convergence points'],
-                ['branch-points', 'Branches ↗','violet', 'Nodes with ≥3 outgoing links — heavy branch points'],
-                ['menu-heavy',    'Menus ☰',  'rose',   'Nodes with multiple choice menus'],
-                ['call-heavy',    'Calls ⇝',  'teal',   'Nodes called from many places'],
+                ['hubs',          <>Hubs <MsSouthEast className="inline-block align-text-bottom h-3 w-3" /></>,   'sky',    'Nodes with ≥3 incoming links — convergence points'],
+                ['branch-points', <>Branches <MsNorthEast className="inline-block align-text-bottom h-3 w-3" /></>,'violet', 'Nodes with ≥3 outgoing links — heavy branch points'],
+                ['menu-heavy',    <>Menus <MsMenu className="inline-block align-text-bottom h-3 w-3" /></>,  'rose',   'Nodes with multiple choice menus'],
+                ['call-heavy',    <>Calls <MsTrendingFlat className="inline-block align-text-bottom h-3 w-3" /></>,  'teal',   'Nodes called from many places'],
               ] as const).map(([mode, label, _color, title]) => {
                 const active = overlayMode === mode;
                 const activeClass: Record<string, string> = {
@@ -1605,7 +1606,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                 aria-label="Exit trace mode"
                 className="rounded px-1.5 py-0.5 text-[10px] text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-600 dark:hover:text-gray-200"
               >
-                ✕ Exit
+                <MsClose className="inline-block align-text-bottom h-3 w-3" /> Exit
               </button>
             </div>
             <div className="flex items-center gap-2">
@@ -1616,7 +1617,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                 aria-label="Previous step"
                 className="h-8 w-8 shrink-0 rounded-md border border-gray-200 dark:border-gray-700 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="mx-auto h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 9H16a1 1 0 110 2H8.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" /></svg>
+                <MsKeyboardArrowLeft className="mx-auto h-4 w-4" />
               </button>
               <span className="flex-1 text-center text-xs text-gray-500 dark:text-gray-400">
                 step {traceIndex + 1} / {tracePath.length}
@@ -1631,7 +1632,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                 aria-label="Next step"
                 className="h-8 w-8 shrink-0 rounded-md border border-gray-200 dark:border-gray-700 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="mx-auto h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 11H4a1 1 0 110-2h7.586L7.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                <MsKeyboardArrowRight className="mx-auto h-4 w-4" />
               </button>
             </div>
             <p className="truncate text-center text-xs font-mono text-gray-700 dark:text-gray-300">
@@ -1693,7 +1694,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                 aria-label="Trace — walk this graph one step at a time"
                 className="rounded-md border border-indigo-200 dark:border-indigo-700 px-2 py-1.5 text-sm text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30"
               >
-                Trace ⇝
+                Trace <MsRoute className="inline-block align-text-bottom h-4 w-4" />
               </button>
             </div>
             {chooserMode && (
@@ -1736,7 +1737,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                   aria-label="Dismiss edge inspector"
                   className="rounded px-1.5 py-0.5 text-[10px] text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-600 dark:hover:text-gray-200"
                 >
-                  ✕
+                  <MsClose className="inline-block align-text-bottom h-3 w-3" />
                 </button>
               </div>
               <div className="flex items-center gap-1.5 text-xs">
@@ -1778,7 +1779,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                     onClick={() => onOpenEditor(src.blockId, src.startLine)}
                     className="rounded-md border border-gray-200 dark:border-gray-700 px-2 py-1 text-xs hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
-                    Open source ↗
+                    Open source <MsOpenInNew className="inline-block align-text-bottom h-3 w-3" />
                   </button>
                 )}
                 {tgt && (
@@ -1786,7 +1787,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
                     onClick={() => onOpenEditor(tgt.blockId, tgt.startLine)}
                     className="rounded-md border border-gray-200 dark:border-gray-700 px-2 py-1 text-xs hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
-                    Open target ↗
+                    Open target <MsOpenInNew className="inline-block align-text-bottom h-3 w-3" />
                   </button>
                 )}
               </div>
@@ -1822,9 +1823,7 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({
           className="w-full flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
         >
           <span>Legend</span>
-          <svg xmlns="http://www.w3.org/2000/svg" className={`h-3.5 w-3.5 text-gray-400 ml-auto transition-transform ${showLegend ? '' : '-rotate-90'}`} viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
+          <MsKeyboardArrowDown className={`h-3.5 w-3.5 text-gray-400 ml-auto transition-transform ${showLegend ? '' : '-rotate-90'}`} />
         </button>
         {showLegend && (
           <div className="px-3 pb-3 pt-1 space-y-2 text-xs text-gray-600 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700">
